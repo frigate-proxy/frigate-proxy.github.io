@@ -16,6 +16,10 @@ info:
 
     Общий лимит — 120 запросов в минуту на ключ. При ответе HTTP 429 учитывай Retry-After. Некоторые исторические
     методы изменяют данные через GET: проверяй параметры перед вызовом.'
+  license:
+    name: Условия использования Frigate Proxy
+    url: https://frigate-proxy.com/ru/usloviya-ispolzovaniya
+  termsOfService: https://frigate-proxy.com/ru/usloviya-ispolzovaniya
 servers:
 - url: https://frigate-proxy.com/ru/api
   description: Русский язык ответа
@@ -27,6 +31,7 @@ tags:
 - name: Справочники
   description: Каталоги и словари. Только чтение.
 - name: Каталог и наличие
+  description: Доступные прокси и параметры выбора перед оформлением заказа.
 - name: Заказ и оплата
   description: Создание заказов, купоны, оплата с баланса, возвраты.
 - name: Прокси
@@ -34,6 +39,7 @@ tags:
 - name: Замена локации
   description: Замена локации мобильного прокси.
 - name: Аккаунт
+  description: Баланс аккаунта и IP-адрес вызывающего клиента.
 - name: Партнёрам
   description: Методы для аккаунтов-партнёров (владельцев серверов). Обычному клиенту возвращают пустые
     списки или отказ доступа.
@@ -61,6 +67,8 @@ paths:
                       - type: string
                       - type: number
                       description: Баланс в рублях. Может возвращаться числовой строкой.
+                  required:
+                  - code
                 - $ref: '#/components/schemas/Error'
         '429':
           description: Лимит запросов превышен. Повтори запрос после задержки из Retry-After.
@@ -131,6 +139,8 @@ paths:
                       type: array
                       items:
                         $ref: '#/components/schemas/TypeItem'
+                  required:
+                  - code
                 - $ref: '#/components/schemas/Error'
         '429':
           description: Лимит запросов превышен. Повтори запрос после задержки из Retry-After.
@@ -164,6 +174,8 @@ paths:
                       type: array
                       items:
                         $ref: '#/components/schemas/TypeItem'
+                  required:
+                  - code
                 - $ref: '#/components/schemas/Error'
         '429':
           description: Лимит запросов превышен. Повтори запрос после задержки из Retry-After.
@@ -211,6 +223,8 @@ paths:
                           cost:
                             type: integer
                             description: цена за единицу, ₽
+                  required:
+                  - code
                 - $ref: '#/components/schemas/Error'
         '429':
           description: Лимит запросов превышен. Повтори запрос после задержки из Retry-After.
@@ -243,6 +257,8 @@ paths:
                       type: array
                       items:
                         $ref: '#/components/schemas/NamedItem'
+                  required:
+                  - code
                 - $ref: '#/components/schemas/Error'
         '429':
           description: Лимит запросов превышен. Повтори запрос после задержки из Retry-After.
@@ -275,6 +291,8 @@ paths:
                       type: array
                       items:
                         $ref: '#/components/schemas/CountryScopedItem'
+                  required:
+                  - code
                 - $ref: '#/components/schemas/Error'
         '429':
           description: Лимит запросов превышен. Повтори запрос после задержки из Retry-After.
@@ -307,6 +325,8 @@ paths:
                       type: array
                       items:
                         $ref: '#/components/schemas/CountryScopedItem'
+                  required:
+                  - code
                 - $ref: '#/components/schemas/Error'
         '429':
           description: Лимит запросов превышен. Повтори запрос после задержки из Retry-After.
@@ -339,6 +359,8 @@ paths:
                       type: array
                       items:
                         $ref: '#/components/schemas/PeriodItem'
+                  required:
+                  - code
                 - $ref: '#/components/schemas/Error'
         '429':
           description: Лимит запросов превышен. Повтори запрос после задержки из Retry-After.
@@ -382,6 +404,8 @@ paths:
                       type: array
                       items:
                         $ref: '#/components/schemas/PeriodItem'
+                  required:
+                  - code
                 - $ref: '#/components/schemas/Error'
         '429':
           description: Лимит запросов превышен. Повтори запрос после задержки из Retry-After.
@@ -436,6 +460,8 @@ paths:
                       type: array
                       items:
                         $ref: '#/components/schemas/NamedItem'
+                  required:
+                  - code
                 - $ref: '#/components/schemas/Error'
         '429':
           description: Лимит запросов превышен. Повтори запрос после задержки из Retry-After.
@@ -506,6 +532,8 @@ paths:
                             items:
                               type: string
                             description: id периодов (исторически строками)
+                  required:
+                  - code
                 - $ref: '#/components/schemas/Error'
         '429':
           description: Лимит запросов превышен. Повтори запрос после задержки из Retry-After.
@@ -647,6 +675,8 @@ paths:
                       type: integer
                     cost_total:
                       type: number
+                  required:
+                  - code
                 - $ref: '#/components/schemas/Error'
         '429':
           description: Лимит запросов превышен. Повтори запрос после задержки из Retry-After.
@@ -754,6 +784,8 @@ paths:
                             type: integer
                             description: id позиции
                       description: ключ — order_id
+                  required:
+                  - code
                 - $ref: '#/components/schemas/Error'
         '429':
           description: Лимит запросов превышен. Повтори запрос после задержки из Retry-After.
@@ -804,6 +836,8 @@ paths:
                     cost_total:
                       type: number
                       description: итоговая сумма
+                  required:
+                  - code
                 - $ref: '#/components/schemas/Error'
         '429':
           description: Лимит запросов превышен. Повтори запрос после задержки из Retry-After.
@@ -930,6 +964,8 @@ paths:
                     cost_tital:
                       type: number
                       description: сумма заказа (историческое имя ключа)
+                  required:
+                  - code
                 - $ref: '#/components/schemas/Error'
         '429':
           description: Лимит запросов превышен. Повтори запрос после задержки из Retry-After.
@@ -973,6 +1009,8 @@ paths:
                       - 0
                     order_id:
                       type: integer
+                  required:
+                  - code
                 - $ref: '#/components/schemas/Error'
         '429':
           description: Лимит запросов превышен. Повтори запрос после задержки из Retry-After.
@@ -1027,6 +1065,8 @@ paths:
                       description: 1 — result содержит HTML-форму, 0 — URL
                     result:
                       type: string
+                  required:
+                  - code
                 - $ref: '#/components/schemas/Error'
         '429':
           description: Лимит запросов превышен. Повтори запрос после задержки из Retry-After.
@@ -1068,6 +1108,8 @@ paths:
                           count:
                             type: number
                             description: сумма (историческое имя ключа)
+                  required:
+                  - code
                 - $ref: '#/components/schemas/Error'
         '429':
           description: Лимит запросов превышен. Повтори запрос после задержки из Retry-After.
@@ -1133,6 +1175,8 @@ paths:
                             type: boolean
                           amount:
                             type: number
+                  required:
+                  - code
                 - $ref: '#/components/schemas/Error'
         '429':
           description: Лимит запросов превышен. Повтори запрос после задержки из Retry-After.
@@ -1199,6 +1243,8 @@ paths:
                             items:
                               type: integer
                             description: продлённые позиции
+                  required:
+                  - code
                 - $ref: '#/components/schemas/Error'
         '429':
           description: Лимит запросов превышен. Повтори запрос после задержки из Retry-After.
@@ -1246,6 +1292,8 @@ paths:
                           valid_till:
                             type: string
                             example: '2026-09-28 12:00:00'
+                  required:
+                  - code
                 - $ref: '#/components/schemas/Error'
         '429':
           description: Лимит запросов превышен. Повтори запрос после задержки из Retry-After.
@@ -1290,9 +1338,13 @@ paths:
                     proxies:
                       type: array
                       items:
-                        oneOf:
+                        anyOf:
                         - $ref: '#/components/schemas/ProxyMobile'
                         - $ref: '#/components/schemas/ProxyStatic'
+                        description: Мобильная или серверная позиция. Формы имеют общие поля; мобильная
+                          содержит дополнительные параметры.
+                  required:
+                  - code
                 - $ref: '#/components/schemas/Error'
         '429':
           description: Лимит запросов превышен. Повтори запрос после задержки из Retry-After.
@@ -1330,6 +1382,8 @@ paths:
                       type: array
                       items:
                         $ref: '#/components/schemas/ProxysItem'
+                  required:
+                  - code
                 - $ref: '#/components/schemas/Error'
         '429':
           description: Лимит запросов превышен. Повтори запрос после задержки из Retry-After.
@@ -1375,7 +1429,7 @@ paths:
           content:
             application/json:
               schema:
-                oneOf:
+                anyOf:
                 - type: object
                   properties:
                     status:
@@ -1395,20 +1449,39 @@ paths:
                             example: user123:pass456
                             description: пусто при отказе по этому id
                       description: ключ — id позиции
+                  required:
+                  - status
+                  - result
                 - type: object
                   properties:
                     code:
                       type: integer
                       description: 1 — нет act, 2 — нет ids, 3 — нет api_key, 4 — нет пользователя
+                      enum:
+                      - 1
+                      - 2
+                      - 3
+                      - 4
                     msg:
                       type: string
+                  required:
+                  - code
+                  - msg
                 - type: object
                   properties:
                     status:
                       type: integer
                       description: -1 — неизвестный act, -2 — исключение
+                      enum:
+                      - -1
+                      - -2
                     message:
                       type: string
+                  required:
+                  - status
+                  - message
+                description: 'Исторические форматы ответа: результат со status, ошибка параметров с code
+                  или ошибка обработки со status.'
         '429':
           description: Лимит запросов превышен. Повтори запрос после задержки из Retry-After.
           headers:
@@ -1461,6 +1534,8 @@ paths:
                     message:
                       type: string
                       example: Operation is successfully done.
+                  required:
+                  - code
                 - $ref: '#/components/schemas/Error'
         '429':
           description: Лимит запросов превышен. Повтори запрос после задержки из Retry-After.
@@ -1517,6 +1592,8 @@ paths:
                     message:
                       type: string
                       example: Time period is changed
+                  required:
+                  - code
                 - $ref: '#/components/schemas/Error'
         '429':
           description: Лимит запросов превышен. Повтори запрос после задержки из Retry-After.
@@ -1571,6 +1648,8 @@ paths:
                     changed:
                       type: boolean
                       description: false — отпечаток уже был таким
+                  required:
+                  - code
                 - $ref: '#/components/schemas/Error'
         '429':
           description: Лимит запросов превышен. Повтори запрос после задержки из Retry-After.
@@ -1638,7 +1717,9 @@ paths:
 
         Обычная замена номер заказа не меняет.
 
-        '
+
+        При code: 2, replaced: false и vpn_state: switching переключение VPN ещё выполняется. Проверь
+        состояние позиции через /proxys перед повторной заменой.'
       requestBody:
         required: true
         content:
@@ -1669,13 +1750,24 @@ paths:
                   description: обязателен для money_move-вариантов
       responses:
         '200':
-          description: OK / ошибка
+          description: Замена завершена, переключение ещё выполняется или произошла ошибка.
           content:
             application/json:
               schema:
                 oneOf:
                 - $ref: '#/components/schemas/ReplaceResponse'
+                - $ref: '#/components/schemas/ReplacePendingResponse'
                 - $ref: '#/components/schemas/Error'
+              examples:
+                switching:
+                  summary: Переключение VPN выполняется
+                  value:
+                    code: 2
+                    replaced: false
+                    vpn_state: switching
+                    proxy_id: 1001
+                    server_id: 1
+                    modem_id: 1
         '429':
           description: Лимит запросов превышен. Повтори запрос после задержки из Retry-After.
           headers:
@@ -1718,6 +1810,8 @@ paths:
                           operator:
                             type: string
                             description: операторы через запятую
+                  required:
+                  - code
                 - $ref: '#/components/schemas/Error'
         '429':
           description: Лимит запросов превышен. Повтори запрос после задержки из Retry-After.
@@ -1763,6 +1857,8 @@ paths:
                             type: string
                           operator:
                             type: string
+                  required:
+                  - code
                 - $ref: '#/components/schemas/Error'
         '429':
           description: Лимит запросов превышен. Повтори запрос после задержки из Retry-After.
@@ -1805,6 +1901,8 @@ paths:
                           orders:
                             type: integer
                             description: активных позиций
+                  required:
+                  - code
                 - $ref: '#/components/schemas/Error'
         '429':
           description: Лимит запросов превышен. Повтори запрос после задержки из Retry-After.
@@ -1846,6 +1944,8 @@ paths:
                         type: object
                         description: 'слот модема: ip, статус, по каждому типу — занятость заказами (before,
                           operator, город)'
+                  required:
+                  - code
                 - $ref: '#/components/schemas/Error'
         '429':
           description: Лимит запросов превышен. Повтори запрос после задержки из Retry-After.
@@ -1864,41 +1964,6 @@ components:
       name: api_key
       description: Ключ из личного кабинета; принимается и в POST-теле.
   schemas:
-    MobileOrderState:
-      type: object
-      required:
-      - code
-      - order_id
-      - state
-      - requested_qty
-      - msg
-      - retry_after
-      properties:
-        code:
-          type: integer
-          enum:
-          - 0
-          - 1
-          - 2
-        order_id:
-          type: integer
-        state:
-          type: string
-          enum:
-          - reserved
-          - processing
-          - ready
-          - expired
-          - revoking
-          - refunded
-          - cancelled
-        requested_qty:
-          type: integer
-        msg:
-          type: string
-        retry_after:
-          type: integer
-          description: рекомендуемая задержка опроса в секундах
     Error:
       type: object
       description: '`msg` — у ошибок роутера и валидации параметров; `message` — у
@@ -1917,6 +1982,8 @@ components:
           type: string
         message:
           type: string
+      required:
+      - code
     NamedItem:
       type: object
       properties:
@@ -2014,6 +2081,18 @@ components:
           type: array
           items:
             type: string
+      required:
+      - order_id
+      - id
+      - cat_id
+      - ip
+      - http_port
+      - socks_port
+      - valid_till
+      - username
+      - password
+      - host
+      - ip_modem
     ProxyStatic:
       type: object
       properties:
@@ -2035,6 +2114,16 @@ components:
           type: string
         password:
           type: string
+      required:
+      - order_id
+      - id
+      - cat_id
+      - ip
+      - http_port
+      - socks_port
+      - valid_till
+      - username
+      - password
     ProxysItem:
       type: object
       description: Элемент списка proxys; мобильная форма содержит дополнительные поля.
@@ -2142,6 +2231,8 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/ReplaceOption'
+      required:
+      - code
     ReplaceResponse:
       type: object
       properties:
@@ -2188,3 +2279,35 @@ components:
               description: позиция теперь числится в ЭТОМ заказе — прежний order_id для неё недействителен
         rollout_warning:
           type: boolean
+      required:
+      - code
+    ReplacePendingResponse:
+      type: object
+      description: Замена принята; переключение VPN ещё выполняется. Это промежуточный ответ, а не подтверждение
+        завершения замены.
+      required:
+      - code
+      - replaced
+      - vpn_state
+      - proxy_id
+      - server_id
+      - modem_id
+      properties:
+        code:
+          type: integer
+          enum:
+          - 2
+        replaced:
+          type: boolean
+          enum:
+          - false
+        vpn_state:
+          type: string
+          enum:
+          - switching
+        proxy_id:
+          type: integer
+        server_id:
+          type: integer
+        modem_id:
+          type: integer

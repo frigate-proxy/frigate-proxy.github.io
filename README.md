@@ -55,6 +55,16 @@ IP, запрос нужно отправлять с одного из этих �
 
 Открой http://localhost:8080/ в браузере.
 
+## Проверка OpenAPI
+
+Требуется Node.js 22.13+ и npm 10+. Проверка схемы без обращения к рабочему API:
+
+    npx --yes @redocly/cli@2.92.0 lint openapi.yaml --config redocly.yaml --max-problems 1000
+
+Используется набор правил recommended без отключения предупреждений. После изменения
+спецификации повтори проверку и пересобери страницу командой `python3 scripts/build.py`.
+Проверка схемы не заменяет тестирование ответов рабочего API.
+
 ## Публикация через GitHub Pages
 
 В Settings → Pages выбери Deploy from a branch, ветку main и папку / (root).
