@@ -1,0 +1,2190 @@
+openapi: 3.0.3
+info:
+  title: Frigate Proxy API — мобильные и серверные прокси
+  version: 1.0.0
+  description: 'Клиентское API Frigate Proxy: справочники, наличие прокси, заказы и управление выданными
+    прокси.
+
+
+    Все описанные методы требуют api_key из личного кабинета. Ключ передаётся параметром query или в теле
+    POST. Если для ключа включён список разрешённых IP, запрос должен поступать с одного из этих адресов.
+
+
+    Обычно успех обозначается code: 0, ошибка — code: 1. Текст ошибки находится в msg или message. У отдельных
+    методов есть собственный формат ответа — см. описание метода.
+
+
+    Общий лимит — 120 запросов в минуту на ключ. При ответе HTTP 429 учитывай Retry-After. Некоторые исторические
+    методы изменяют данные через GET: проверяй параметры перед вызовом.'
+servers:
+- url: https://frigate-proxy.com/ru/api
+  description: Русский язык ответа
+- url: https://frigate-proxy.com/en/api
+  description: English response language
+security:
+- apiKey: []
+tags:
+- name: Справочники
+  description: Каталоги и словари. Только чтение.
+- name: Каталог и наличие
+- name: Заказ и оплата
+  description: Создание заказов, купоны, оплата с баланса, возвраты.
+- name: Прокси
+  description: Работа с выданными прокси.
+- name: Замена локации
+  description: Замена локации мобильного прокси.
+- name: Аккаунт
+- name: Партнёрам
+  description: Методы для аккаунтов-партнёров (владельцев серверов). Обычному клиенту возвращают пустые
+    списки или отказ доступа.
+paths:
+  /balance:
+    get:
+      tags:
+      - Аккаунт
+      summary: Баланс аккаунта
+      responses:
+        '200':
+          description: OK / ошибка
+          content:
+            application/json:
+              schema:
+                oneOf:
+                - type: object
+                  properties:
+                    code:
+                      type: integer
+                      enum:
+                      - 0
+                    balance:
+                      oneOf:
+                      - type: string
+                      - type: number
+                      description: Баланс в рублях. Может возвращаться числовой строкой.
+                - $ref: '#/components/schemas/Error'
+        '429':
+          description: Лимит запросов превышен. Повтори запрос после задержки из Retry-After.
+          headers:
+            Retry-After:
+              description: Задержка до повтора, секунды.
+              schema:
+                type: integer
+                minimum: 1
+      operationId: get_balance
+  /ip-chek:
+    get:
+      tags:
+      - Аккаунт
+      summary: IP вызывающего (как его видит сервер)
+      description: '⚠️ Имя метода именно `ip-chek` (историческое написание). Учитывает
+
+        заголовки Client-IP/X-Forwarded-For, которые может подделать сам клиент;
+
+        за CDN может вернуть IP фронта. Для настройки белого списка `api_ips`
+
+        ориентируйтесь на IP из текста ошибки `access is restricted for ip`.
+
+        '
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    enum:
+                    - 0
+                  ip:
+                    type: string
+        '429':
+          description: Лимит запросов превышен. Повтори запрос после задержки из Retry-After.
+          headers:
+            Retry-After:
+              description: Задержка до повтора, секунды.
+              schema:
+                type: integer
+                minimum: 1
+      operationId: get_ip_chek
+  /types:
+    get:
+      tags:
+      - Справочники
+      summary: Типы (тарифы) прокси
+      description: Все видимые типы с `parent != 0`, включая немобильные.
+      responses:
+        '200':
+          description: OK / ошибка
+          content:
+            application/json:
+              schema:
+                oneOf:
+                - type: object
+                  properties:
+                    code:
+                      type: integer
+                      enum:
+                      - 0
+                    types:
+                      type: array
+                      items:
+                        $ref: '#/components/schemas/TypeItem'
+                - $ref: '#/components/schemas/Error'
+        '429':
+          description: Лимит запросов превышен. Повтори запрос после задержки из Retry-After.
+          headers:
+            Retry-After:
+              description: Задержка до повтора, секунды.
+              schema:
+                type: integer
+                minimum: 1
+      operationId: get_types
+  /categories:
+    get:
+      tags:
+      - Справочники
+      summary: Категории мобильных прокси (корневые типы)
+      description: ⚠️ Ключ ответа исторически называется `types`, не `categories`.
+      responses:
+        '200':
+          description: OK / ошибка
+          content:
+            application/json:
+              schema:
+                oneOf:
+                - type: object
+                  properties:
+                    code:
+                      type: integer
+                      enum:
+                      - 0
+                    types:
+                      type: array
+                      items:
+                        $ref: '#/components/schemas/TypeItem'
+                - $ref: '#/components/schemas/Error'
+        '429':
+          description: Лимит запросов превышен. Повтори запрос после задержки из Retry-After.
+          headers:
+            Retry-After:
+              description: Задержка до повтора, секунды.
+              schema:
+                type: integer
+                minimum: 1
+      operationId: get_categories
+  /prices:
+    get:
+      tags:
+      - Справочники
+      summary: Прайс — все ценовые ступени
+      description: Вся таблица цен (тип × период × страна × ступень количества), в рублях за единицу.
+      responses:
+        '200':
+          description: OK / ошибка
+          content:
+            application/json:
+              schema:
+                oneOf:
+                - type: object
+                  properties:
+                    code:
+                      type: integer
+                      enum:
+                      - 0
+                    prices:
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          cat_id:
+                            type: integer
+                            description: id типа (item_id)
+                          period_id:
+                            type: integer
+                          qty:
+                            type: integer
+                            description: 'ступень: цена действует от этого количества'
+                          country_id:
+                            type: integer
+                          cost:
+                            type: integer
+                            description: цена за единицу, ₽
+                - $ref: '#/components/schemas/Error'
+        '429':
+          description: Лимит запросов превышен. Повтори запрос после задержки из Retry-After.
+          headers:
+            Retry-After:
+              description: Задержка до повтора, секунды.
+              schema:
+                type: integer
+                minimum: 1
+      operationId: get_prices
+  /countries:
+    get:
+      tags:
+      - Справочники
+      summary: Страны
+      responses:
+        '200':
+          description: OK / ошибка
+          content:
+            application/json:
+              schema:
+                oneOf:
+                - type: object
+                  properties:
+                    code:
+                      type: integer
+                      enum:
+                      - 0
+                    countries:
+                      type: array
+                      items:
+                        $ref: '#/components/schemas/NamedItem'
+                - $ref: '#/components/schemas/Error'
+        '429':
+          description: Лимит запросов превышен. Повтори запрос после задержки из Retry-After.
+          headers:
+            Retry-After:
+              description: Задержка до повтора, секунды.
+              schema:
+                type: integer
+                minimum: 1
+      operationId: get_countries
+  /operators:
+    get:
+      tags:
+      - Справочники
+      summary: Мобильные операторы
+      responses:
+        '200':
+          description: OK / ошибка
+          content:
+            application/json:
+              schema:
+                oneOf:
+                - type: object
+                  properties:
+                    code:
+                      type: integer
+                      enum:
+                      - 0
+                    operators:
+                      type: array
+                      items:
+                        $ref: '#/components/schemas/CountryScopedItem'
+                - $ref: '#/components/schemas/Error'
+        '429':
+          description: Лимит запросов превышен. Повтори запрос после задержки из Retry-After.
+          headers:
+            Retry-After:
+              description: Задержка до повтора, секунды.
+              schema:
+                type: integer
+                minimum: 1
+      operationId: get_operators
+  /cities:
+    get:
+      tags:
+      - Справочники
+      summary: Города
+      responses:
+        '200':
+          description: OK / ошибка
+          content:
+            application/json:
+              schema:
+                oneOf:
+                - type: object
+                  properties:
+                    code:
+                      type: integer
+                      enum:
+                      - 0
+                    cities:
+                      type: array
+                      items:
+                        $ref: '#/components/schemas/CountryScopedItem'
+                - $ref: '#/components/schemas/Error'
+        '429':
+          description: Лимит запросов превышен. Повтори запрос после задержки из Retry-After.
+          headers:
+            Retry-After:
+              description: Задержка до повтора, секунды.
+              schema:
+                type: integer
+                minimum: 1
+      operationId: get_cities
+  /periods:
+    get:
+      tags:
+      - Справочники
+      summary: Периоды аренды
+      responses:
+        '200':
+          description: OK (пустой список — тоже code 0)
+          content:
+            application/json:
+              schema:
+                oneOf:
+                - type: object
+                  properties:
+                    code:
+                      type: integer
+                      enum:
+                      - 0
+                    periods:
+                      type: array
+                      items:
+                        $ref: '#/components/schemas/PeriodItem'
+                - $ref: '#/components/schemas/Error'
+        '429':
+          description: Лимит запросов превышен. Повтори запрос после задержки из Retry-After.
+          headers:
+            Retry-After:
+              description: Задержка до повтора, секунды.
+              schema:
+                type: integer
+                minimum: 1
+      operationId: get_periods
+  /periods_for_types:
+    get:
+      tags:
+      - Справочники
+      summary: Периоды, доступные типу
+      parameters:
+      - name: type
+        in: query
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+        description: id типа; 0 отвергается как «не передан»
+      responses:
+        '200':
+          description: OK / ошибка
+          content:
+            application/json:
+              schema:
+                oneOf:
+                - type: object
+                  properties:
+                    code:
+                      type: integer
+                      enum:
+                      - 0
+                    types:
+                      type: integer
+                      description: эхо переданного type
+                    periods:
+                      type: array
+                      items:
+                        $ref: '#/components/schemas/PeriodItem'
+                - $ref: '#/components/schemas/Error'
+        '429':
+          description: Лимит запросов превышен. Повтори запрос после задержки из Retry-After.
+          headers:
+            Retry-After:
+              description: Задержка до повтора, секунды.
+              schema:
+                type: integer
+                minimum: 1
+      operationId: get_periods_for_types
+  /all_parameters:
+    get:
+      tags:
+      - Справочники
+      summary: Все справочники одним вызовом
+      description: categories + types + periods + cities + operators + countries. Кэша нет — не дёргать
+        чаще необходимого.
+      responses:
+        '200':
+          description: OK / ошибка
+          content:
+            application/json:
+              schema:
+                oneOf:
+                - type: object
+                  properties:
+                    code:
+                      type: integer
+                      enum:
+                      - 0
+                    categories:
+                      type: array
+                      items:
+                        $ref: '#/components/schemas/TypeItem'
+                    types:
+                      type: array
+                      items:
+                        $ref: '#/components/schemas/TypeItem'
+                    periods:
+                      type: array
+                      items:
+                        $ref: '#/components/schemas/PeriodItem'
+                    cities:
+                      type: array
+                      items:
+                        $ref: '#/components/schemas/CountryScopedItem'
+                    operators:
+                      type: array
+                      items:
+                        $ref: '#/components/schemas/CountryScopedItem'
+                    countries:
+                      type: array
+                      items:
+                        $ref: '#/components/schemas/NamedItem'
+                - $ref: '#/components/schemas/Error'
+        '429':
+          description: Лимит запросов превышен. Повтори запрос после задержки из Retry-After.
+          headers:
+            Retry-After:
+              description: Задержка до повтора, секунды.
+              schema:
+                type: integer
+                minimum: 1
+      operationId: get_all_parameters
+  /available_mobile_proxy:
+    get:
+      tags:
+      - Каталог и наличие
+      summary: Наличие мобильных прокси по типу
+      description: 'Для собственных индивидуальных, элитных и общих прокси наличие пересчитывается по
+        текущим
+
+        ресурсам и активным арендам. Учитываются разрешённые страны, состояние модемов и
+
+        цены на доступные периоды для минимального количества заказа. Число `num` — снимок
+
+        наличия; этот запрос не закрепляет прокси за клиентом.
+
+        Для общего доступа считаются свободные слоты с лимитом 10 клиентов на модем.
+
+        Внешние тарифы используют прежний расчёт.
+
+        '
+      parameters:
+      - name: type
+        in: query
+        required: true
+        schema:
+          type: integer
+        description: id типа (75/88 — элитные, 82 — шаред)
+      responses:
+        '200':
+          description: OK / ошибка
+          content:
+            application/json:
+              schema:
+                oneOf:
+                - type: object
+                  properties:
+                    code:
+                      type: integer
+                      enum:
+                      - 0
+                    type:
+                      type: integer
+                    available:
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          operator:
+                            type: integer
+                          city:
+                            type: integer
+                          country:
+                            type: integer
+                          num:
+                            type: integer
+                            description: сколько доступно
+                          periods:
+                            type: array
+                            items:
+                              type: string
+                            description: id периодов (исторически строками)
+                - $ref: '#/components/schemas/Error'
+        '429':
+          description: Лимит запросов превышен. Повтори запрос после задержки из Retry-After.
+          headers:
+            Retry-After:
+              description: Задержка до повтора, секунды.
+              schema:
+                type: integer
+                minimum: 1
+      operationId: get_available_mobile_proxy
+  /all_available_mobile_proxy:
+    get:
+      tags:
+      - Каталог и наличие
+      summary: Наличие по всем типам сразу
+      description: '⚠️ Исторический контракт — ответ БЕЗ обёртки `code`: сразу JSON-массив.
+
+        Собственные индивидуальные, элитные и общие прокси пересчитываются тем же правилом,
+
+        что и `available_mobile_proxy`. Последняя единица показывается, если её можно
+
+        заказать с действующими минимумом и шагом. Чтение каталога не резервирует ресурс.
+
+        Для внешних тарифов сохранён исторический фильтр `num > 1`.
+
+        '
+      responses:
+        '200':
+          description: массив по типам
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    type:
+                      type: integer
+                    proxies:
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          operator:
+                            type: integer
+                          city:
+                            type: integer
+                          country:
+                            type: integer
+                          num:
+                            type: integer
+                          periods:
+                            type: array
+                            items:
+                              type: string
+        '429':
+          description: Лимит запросов превышен. Повтори запрос после задержки из Retry-After.
+          headers:
+            Retry-After:
+              description: Задержка до повтора, секунды.
+              schema:
+                type: integer
+                minimum: 1
+      operationId: get_all_available_mobile_proxy
+  /buy:
+    get:
+      tags:
+      - Заказ и оплата
+      summary: Создать заказ на мобильные прокси (без оплаты)
+      description: 'Создаёт НЕоплаченный заказ. Деньги не списываются и прокси не выдаются —
+
+        далее (опционально `coupon`) и `pay`.
+
+        В обычном режиме собственные индивидуальные, элитные и общие прокси подбираются
+
+        по тарифу, стране, оператору, периоду и количеству без ограничения по городу.
+
+        city необязателен для собственных прокси; переданный город не ограничивает подбор.
+
+        Один заказ может содержать прокси из нескольких городов. Фактический город каждой
+
+        позиции возвращают proxy, proxys и bot_proxy. Каталог по городам остаётся снимком;
+
+        buy не закрепляет наличие до оплаты. Для внешнего поставщика city обязателен.
+
+        Внешний поставщик сохраняет прежний поток.
+
+        '
+      parameters:
+      - name: site
+        in: query
+        required: true
+        schema:
+          type: integer
+        description: id типа (тарифа)
+      - name: country
+        in: query
+        required: true
+        schema:
+          type: integer
+      - name: operator
+        in: query
+        required: true
+        schema:
+          type: integer
+      - name: city
+        in: query
+        required: false
+        schema:
+          type: integer
+        description: необязателен и не ограничивает подбор собственных прокси; обязателен для внешнего
+          поставщика
+      - name: qty
+        in: query
+        required: true
+        schema:
+          type: integer
+        description: с учётом минимума и шага тарифа
+      - name: period
+        in: query
+        required: true
+        schema:
+          type: integer
+        description: id периода
+      responses:
+        '200':
+          description: OK / ошибка
+          content:
+            application/json:
+              schema:
+                oneOf:
+                - type: object
+                  properties:
+                    code:
+                      type: integer
+                      enum:
+                      - 0
+                    order_id:
+                      type: integer
+                    cost_total:
+                      type: number
+                - $ref: '#/components/schemas/Error'
+        '429':
+          description: Лимит запросов превышен. Повтори запрос после задержки из Retry-After.
+          headers:
+            Retry-After:
+              description: Задержка до повтора, секунды.
+              schema:
+                type: integer
+                minimum: 1
+      operationId: get_buy
+  /basket:
+    get:
+      tags:
+      - Заказ и оплата
+      summary: Забронировать прокси на 30 минут (корзина)
+      description: 'Бронь локации на 30 минут перед оплатой: создаёт корзинный заказ и
+
+        резервирует модемы. ⚠️ `cost_total` в ответе исторически всегда `0`.
+
+        Дальнейшая оплата брони — через `prolong` + `pay`.
+
+        '
+      parameters:
+      - name: site
+        in: query
+        required: true
+        schema:
+          type: integer
+      - name: country
+        in: query
+        required: true
+        schema:
+          type: integer
+      - name: operator
+        in: query
+        required: true
+        schema:
+          type: integer
+      - name: city
+        in: query
+        required: true
+        schema:
+          type: integer
+      - name: qty
+        in: query
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          description: OK / ошибка
+          content:
+            application/json:
+              schema:
+                anyOf:
+                - type: object
+                  properties:
+                    code:
+                      type: integer
+                      enum:
+                      - 0
+                    order_id:
+                      type: integer
+                    cost_total:
+                      type: integer
+                      enum:
+                      - 0
+                      description: всегда 0 (историческое поведение)
+                - $ref: '#/components/schemas/Error'
+        '429':
+          description: Лимит запросов превышен. Повтори запрос после задержки из Retry-After.
+          headers:
+            Retry-After:
+              description: Задержка до повтора, секунды.
+              schema:
+                type: integer
+                minimum: 1
+      operationId: get_basket
+  /basketlist:
+    get:
+      tags:
+      - Заказ и оплата
+      summary: Живые корзинные брони
+      description: '⚠️ Ответ ключуется по order_id: у заказа с несколькими позициями видна одна (историческое
+        поведение).'
+      responses:
+        '200':
+          description: OK / ошибка
+          content:
+            application/json:
+              schema:
+                oneOf:
+                - type: object
+                  properties:
+                    code:
+                      type: integer
+                      enum:
+                      - 0
+                    proxies:
+                      type: object
+                      additionalProperties:
+                        type: object
+                        properties:
+                          id:
+                            type: integer
+                            description: id позиции
+                      description: ключ — order_id
+                - $ref: '#/components/schemas/Error'
+        '429':
+          description: Лимит запросов превышен. Повтори запрос после задержки из Retry-After.
+          headers:
+            Retry-After:
+              description: Задержка до повтора, секунды.
+              schema:
+                type: integer
+                minimum: 1
+      operationId: get_basketlist
+  /coupon:
+    get:
+      tags:
+      - Заказ и оплата
+      summary: Применить купон к заказу
+      description: 'Пересчитывает сумму заказа с купоном (или реферальным кодом).
+
+        ⚠️ Одноразовый купон удаляется сразу при применении, до оплаты.
+
+        '
+      parameters:
+      - name: order_id
+        in: query
+        required: true
+        schema:
+          type: integer
+        description: свой заказ
+      - name: coupon
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: OK / ошибка
+          content:
+            application/json:
+              schema:
+                oneOf:
+                - type: object
+                  properties:
+                    code:
+                      type: integer
+                      enum:
+                      - 0
+                    order_id:
+                      type: integer
+                    cost_total:
+                      type: number
+                      description: итоговая сумма
+                - $ref: '#/components/schemas/Error'
+        '429':
+          description: Лимит запросов превышен. Повтори запрос после задержки из Retry-After.
+          headers:
+            Retry-After:
+              description: Задержка до повтора, секунды.
+              schema:
+                type: integer
+                minimum: 1
+      operationId: get_coupon
+  /pay:
+    get:
+      tags:
+      - Заказ и оплата
+      summary: Оплатить заказ с баланса
+      description: 'Списывает сумму заказа с баланса аккаунта и выдаёт прокси. Если выдать
+
+        нечего (локация закончилась) — деньги автоматически возвращаются на
+
+        баланс с соответствующим сообщением.
+
+        В обычном режиме собственные прокси повторно подбираются по тарифу, стране и оператору
+
+        без ограничения по городу. Выделение полного количества и списание выполняются в одной
+
+        короткой транзакции: нехватка ресурсов или портов не изменяет баланс и не оставляет
+
+        частичного заказа. Купоны с ограничением по городам для такого подбора не поддерживаются.
+
+        Доставка конфигураций выполняется после транзакции; рабочий доступ при последующем
+
+        отказе оборудования этим режимом не гарантируется.
+
+        Внешние источники и продления сохраняют прежний поток; полную гарантию для них
+
+        этот режим не предоставляет.
+
+        '
+      parameters:
+      - name: order_id
+        in: query
+        required: true
+        schema:
+          type: integer
+      - name: coupon
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: OK / ошибка
+          content:
+            application/json:
+              schema:
+                anyOf:
+                - type: object
+                  properties:
+                    code:
+                      type: integer
+                      enum:
+                      - 0
+                    msg:
+                      type: string
+                      example: Заказ успешно оплачен.
+                - $ref: '#/components/schemas/Error'
+        '429':
+          description: Лимит запросов превышен. Повтори запрос после задержки из Retry-After.
+          headers:
+            Retry-After:
+              description: Задержка до повтора, секунды.
+              schema:
+                type: integer
+                minimum: 1
+      operationId: get_pay
+  /prolong:
+    get:
+      tags:
+      - Заказ и оплата
+      summary: Создать заказ-продление (без оплаты)
+      description: 'Создаёт неоплаченный заказ на продление позиций; далее — `pay`.
+
+        Один чужой или неактивный id в списке отклоняет весь запрос.
+
+        ⚠️ Ключ суммы в ответе исторически называется `cost_tital` (опечатка —
+
+        действующий контракт).
+
+        '
+      parameters:
+      - name: ids[]
+        in: query
+        required: true
+        schema:
+          type: array
+          items:
+            type: integer
+        description: id позиций для продления
+      - name: period
+        in: query
+        required: true
+        schema:
+          type: integer
+          enum:
+          - 5
+          - 8
+          - 4
+        description: только 5 (1 день), 8 (7 дней), 4 (30 дней)
+      responses:
+        '200':
+          description: OK / ошибка
+          content:
+            application/json:
+              schema:
+                oneOf:
+                - type: object
+                  properties:
+                    code:
+                      type: integer
+                      enum:
+                      - 0
+                    order_id:
+                      type: integer
+                    cost_tital:
+                      type: number
+                      description: сумма заказа (историческое имя ключа)
+                - $ref: '#/components/schemas/Error'
+        '429':
+          description: Лимит запросов превышен. Повтори запрос после задержки из Retry-After.
+          headers:
+            Retry-After:
+              description: Задержка до повтора, секунды.
+              schema:
+                type: integer
+                minimum: 1
+      operationId: get_prolong
+  /delete:
+    get:
+      tags:
+      - Заказ и оплата
+      summary: Возврат свежего заказа
+      description: 'Полный возврат оплаченного заказа на баланс с удалением выданных
+
+        прокси. Работает только пока заказу меньше 5 часов, он не корзинный и
+
+        его позиции не продлевались.
+
+        '
+      parameters:
+      - name: order_id
+        in: query
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          description: OK / ошибка
+          content:
+            application/json:
+              schema:
+                oneOf:
+                - type: object
+                  properties:
+                    code:
+                      type: integer
+                      enum:
+                      - 0
+                    order_id:
+                      type: integer
+                - $ref: '#/components/schemas/Error'
+        '429':
+          description: Лимит запросов превышен. Повтори запрос после задержки из Retry-After.
+          headers:
+            Retry-After:
+              description: Задержка до повтора, секунды.
+              schema:
+                type: integer
+                minimum: 1
+      operationId: get_delete
+  /deposits:
+    get:
+      tags:
+      - Заказ и оплата
+      summary: Создать заявку на пополнение баланса
+      description: Готовит платёж во внешней платёжной системе; ответ содержит URL редиректа или HTML-форму.
+      parameters:
+      - name: deposit_amount
+        in: query
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+      - name: payment_system
+        in: query
+        required: false
+        schema:
+          type: integer
+          default: 31
+        description: 'ID доступного способа оплаты. Актуальный ID уточни в поддержке. Исторический способ
+          по умолчанию может быть недоступен: в этом случае API вернёт payment system not found.'
+      responses:
+        '200':
+          description: OK / ошибка
+          content:
+            application/json:
+              schema:
+                oneOf:
+                - type: object
+                  properties:
+                    code:
+                      type: integer
+                      enum:
+                      - 0
+                    deposit_id:
+                      type: integer
+                    is_html:
+                      type: integer
+                      enum:
+                      - 0
+                      - 1
+                      description: 1 — result содержит HTML-форму, 0 — URL
+                    result:
+                      type: string
+                - $ref: '#/components/schemas/Error'
+        '429':
+          description: Лимит запросов превышен. Повтори запрос после задержки из Retry-After.
+          headers:
+            Retry-After:
+              description: Задержка до повтора, секунды.
+              schema:
+                type: integer
+                minimum: 1
+      operationId: get_deposits
+  /deposit_status:
+    get:
+      tags:
+      - Заказ и оплата
+      summary: Статусы пополнений за 4 часа
+      description: ⚠️ Ключ суммы исторически называется `count`.
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                oneOf:
+                - type: object
+                  properties:
+                    code:
+                      type: integer
+                      enum:
+                      - 0
+                    deposit:
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          id:
+                            type: integer
+                          paid:
+                            type: boolean
+                          count:
+                            type: number
+                            description: сумма (историческое имя ключа)
+                - $ref: '#/components/schemas/Error'
+        '429':
+          description: Лимит запросов превышен. Повтори запрос после задержки из Retry-After.
+          headers:
+            Retry-After:
+              description: Задержка до повтора, секунды.
+              schema:
+                type: integer
+                minimum: 1
+      operationId: get_deposit_status
+  /orders_status:
+    get:
+      tags:
+      - Заказ и оплата
+      summary: Статусы заказов и пополнений за 4 часа
+      description: '⚠️ Исторические особенности: `paid` у заказов — число 0/1 (не boolean);
+
+        `proxy_id` из-за старого бага ВСЕГДА пустой массив — id позиций берите
+
+        из `order_deposit_info` или `order`; заказы без выданных позиций не видны.
+
+        Более полная сводка — `order_deposit_info`.
+
+        '
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                oneOf:
+                - type: object
+                  properties:
+                    code:
+                      type: integer
+                      enum:
+                      - 0
+                    orders:
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          id:
+                            type: integer
+                          paid:
+                            type: integer
+                            enum:
+                            - 0
+                            - 1
+                          proxy_id:
+                            type: array
+                            items:
+                              type: integer
+                            description: всегда пустой (исторический баг)
+                    deposits:
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          id:
+                            type: integer
+                          paid:
+                            type: boolean
+                          amount:
+                            type: number
+                - $ref: '#/components/schemas/Error'
+        '429':
+          description: Лимит запросов превышен. Повтори запрос после задержки из Retry-After.
+          headers:
+            Retry-After:
+              description: Задержка до повтора, секунды.
+              schema:
+                type: integer
+                minimum: 1
+      operationId: get_orders_status
+  /order_deposit_info:
+    get:
+      tags:
+      - Заказ и оплата
+      summary: Сводка за 4 часа — заказы, пополнения, продления
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                oneOf:
+                - type: object
+                  properties:
+                    code:
+                      type: integer
+                      enum:
+                      - 0
+                    orders:
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          id:
+                            type: integer
+                          paid:
+                            type: boolean
+                          proxy_id:
+                            type: array
+                            items:
+                              type: integer
+                    deposits:
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          id:
+                            type: integer
+                          paid:
+                            type: boolean
+                          amount:
+                            type: number
+                    prolong_orders:
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          id:
+                            type: integer
+                          paid:
+                            type: boolean
+                          proxy_id:
+                            type: array
+                            items:
+                              type: integer
+                            description: продлённые позиции
+                - $ref: '#/components/schemas/Error'
+        '429':
+          description: Лимит запросов превышен. Повтори запрос после задержки из Retry-After.
+          headers:
+            Retry-After:
+              description: Задержка до повтора, секунды.
+              schema:
+                type: integer
+                minimum: 1
+      operationId: get_order_deposit_info
+  /order:
+    get:
+      tags:
+      - Прокси
+      summary: Живые прокси заказа
+      parameters:
+      - name: id
+        in: query
+        required: true
+        schema:
+          type: integer
+        description: id заказа
+      responses:
+        '200':
+          description: OK / ошибка
+          content:
+            application/json:
+              schema:
+                oneOf:
+                - type: object
+                  properties:
+                    code:
+                      type: integer
+                      enum:
+                      - 0
+                    order_id:
+                      type: integer
+                    proxies:
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          id:
+                            type: integer
+                          valid_till:
+                            type: string
+                            example: '2026-09-28 12:00:00'
+                - $ref: '#/components/schemas/Error'
+        '429':
+          description: Лимит запросов превышен. Повтори запрос после задержки из Retry-After.
+          headers:
+            Retry-After:
+              description: Задержка до повтора, секунды.
+              schema:
+                type: integer
+                minimum: 1
+      operationId: get_order
+  /proxy:
+    get:
+      tags:
+      - Прокси
+      summary: Параметры подключения по id позиций
+      description: 'Возвращает данные подключения (включая истёкшие позиции). Формы двух
+
+        видов — мобильная (значения строками) и статическая.
+
+        '
+      parameters:
+      - name: ids[]
+        in: query
+        required: true
+        schema:
+          type: array
+          items:
+            type: integer
+      responses:
+        '200':
+          description: OK / ошибка
+          content:
+            application/json:
+              schema:
+                oneOf:
+                - type: object
+                  properties:
+                    code:
+                      type: integer
+                      enum:
+                      - 0
+                    proxies:
+                      type: array
+                      items:
+                        oneOf:
+                        - $ref: '#/components/schemas/ProxyMobile'
+                        - $ref: '#/components/schemas/ProxyStatic'
+                - $ref: '#/components/schemas/Error'
+        '429':
+          description: Лимит запросов превышен. Повтори запрос после задержки из Retry-After.
+          headers:
+            Retry-After:
+              description: Задержка до повтора, секунды.
+              schema:
+                type: integer
+                minimum: 1
+      operationId: get_proxy
+  /proxys:
+    get:
+      tags:
+      - Прокси
+      summary: Все активные прокси аккаунта
+      description: '⚠️ В немобильной форме ключ `server_ip` исторически содержит IP самой
+
+        позиции, а не сервера.
+
+        '
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                oneOf:
+                - type: object
+                  properties:
+                    code:
+                      type: integer
+                      enum:
+                      - 0
+                    proxies:
+                      type: array
+                      items:
+                        $ref: '#/components/schemas/ProxysItem'
+                - $ref: '#/components/schemas/Error'
+        '429':
+          description: Лимит запросов превышен. Повтори запрос после задержки из Retry-After.
+          headers:
+            Retry-After:
+              description: Задержка до повтора, секунды.
+              schema:
+                type: integer
+                minimum: 1
+      operationId: get_proxys
+  /orders_items:
+    get:
+      tags:
+      - Прокси
+      summary: Сменить логин и пароль прокси
+      description: '⚠️ Метод с СОБСТВЕННЫМ форматом ответа (`status`/`result`, а не
+
+        `code`) и собственным чтением `api_key`. Возможен частичный успех:
+
+        свои позиции меняются, чужие/битые получают сообщение в своём элементе
+
+        `result`. Новая пара логин/пароль генерируется сервером.
+
+        '
+      parameters:
+      - name: act
+        in: query
+        required: true
+        schema:
+          type: string
+          enum:
+          - change_login_pwd
+      - name: ids[]
+        in: query
+        required: true
+        schema:
+          type: array
+          items:
+            type: integer
+      responses:
+        '200':
+          description: успех/частичный успех или ошибка формата status/code
+          content:
+            application/json:
+              schema:
+                oneOf:
+                - type: object
+                  properties:
+                    status:
+                      type: integer
+                      enum:
+                      - 1
+                    result:
+                      type: object
+                      additionalProperties:
+                        type: object
+                        properties:
+                          message:
+                            type: string
+                            example: Successfully changed.
+                          loginpwd:
+                            type: string
+                            example: user123:pass456
+                            description: пусто при отказе по этому id
+                      description: ключ — id позиции
+                - type: object
+                  properties:
+                    code:
+                      type: integer
+                      description: 1 — нет act, 2 — нет ids, 3 — нет api_key, 4 — нет пользователя
+                    msg:
+                      type: string
+                - type: object
+                  properties:
+                    status:
+                      type: integer
+                      description: -1 — неизвестный act, -2 — исключение
+                    message:
+                      type: string
+        '429':
+          description: Лимит запросов превышен. Повтори запрос после задержки из Retry-After.
+          headers:
+            Retry-After:
+              description: Задержка до повтора, секунды.
+              schema:
+                type: integer
+                minimum: 1
+      operationId: get_orders_items
+  /ip_auth:
+    get:
+      tags:
+      - Прокси
+      summary: Задать IP-авторизацию для позиций
+      description: 'До 3 IPv4 через запятую; невалидные и лишние отбрасываются молча.
+
+        Пустой `ip_auth` очищает список. Изменение раскатывается на
+
+        прокси-серверы сразу.
+
+        '
+      parameters:
+      - name: ids[]
+        in: query
+        required: true
+        schema:
+          type: array
+          items:
+            type: integer
+        description: массив id позиций (ids[]=1&ids[]=2); строка через запятую НЕ принимается
+      - name: ip_auth
+        in: query
+        required: false
+        schema:
+          type: string
+          example: 192.0.2.10,198.51.100.20
+      responses:
+        '200':
+          description: OK / ошибка
+          content:
+            application/json:
+              schema:
+                oneOf:
+                - type: object
+                  properties:
+                    code:
+                      type: integer
+                      enum:
+                      - 0
+                    message:
+                      type: string
+                      example: Operation is successfully done.
+                - $ref: '#/components/schemas/Error'
+        '429':
+          description: Лимит запросов превышен. Повтори запрос после задержки из Retry-After.
+          headers:
+            Retry-After:
+              description: Задержка до повтора, секунды.
+              schema:
+                type: integer
+                minimum: 1
+      operationId: get_ip_auth
+  /period_for_mobile_proxy:
+    get:
+      tags:
+      - Прокси
+      summary: Период автосмены IP (ротация)
+      description: 'Только для тарифов с ротацией. Значение 1–59 минут; значения вне
+
+        диапазона не отклоняются, а обрезаются до границ (отрицательное даёт 0 —
+
+        выключение ротации; ⚠️ явный 0 передать нельзя — отклоняется как «не
+
+        передан»). ⚠️ Ошибка отсутствующего `period` исторически приходит без
+
+        ключа: `{"code":1,"0":"period  parameter is not passed"}`.
+
+        '
+      parameters:
+      - name: proxy_id
+        in: query
+        required: true
+        schema:
+          type: integer
+      - name: period
+        in: query
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 59
+        description: минуты
+      responses:
+        '200':
+          description: OK / ошибка
+          content:
+            application/json:
+              schema:
+                oneOf:
+                - type: object
+                  properties:
+                    code:
+                      type: integer
+                      enum:
+                      - 0
+                    message:
+                      type: string
+                      example: Time period is changed
+                - $ref: '#/components/schemas/Error'
+        '429':
+          description: Лимит запросов превышен. Повтори запрос после задержки из Retry-After.
+          headers:
+            Retry-After:
+              description: Задержка до повтора, секунды.
+              schema:
+                type: integer
+                minimum: 1
+      operationId: get_period_for_mobile_proxy
+  /set_fingerprint:
+    get:
+      tags:
+      - Прокси
+      summary: Сменить TCP-отпечаток ОС мобильного прокси
+      description: Поддерживается не всеми серверами. Синхронный вызов на коробку (до ~10 секунд).
+      parameters:
+      - name: item_id
+        in: query
+        required: true
+        schema:
+          type: integer
+      - name: type
+        in: query
+        required: true
+        schema:
+          type: string
+          enum:
+          - android
+          - ios
+          - macos
+          - windows10
+          - windows11
+      responses:
+        '200':
+          description: OK / ошибка
+          content:
+            application/json:
+              schema:
+                oneOf:
+                - type: object
+                  properties:
+                    code:
+                      type: integer
+                      enum:
+                      - 0
+                    item_id:
+                      type: integer
+                      description: отсутствует, если changed=false
+                    type:
+                      type: string
+                    changed:
+                      type: boolean
+                      description: false — отпечаток уже был таким
+                - $ref: '#/components/schemas/Error'
+        '429':
+          description: Лимит запросов превышен. Повтори запрос после задержки из Retry-After.
+          headers:
+            Retry-After:
+              description: Задержка до повтора, секунды.
+              schema:
+                type: integer
+                minimum: 1
+      operationId: get_set_fingerprint
+  /replace_options:
+    get:
+      tags:
+      - Замена локации
+      summary: Варианты замены локации для позиции
+      parameters:
+      - name: proxy_id
+        in: query
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          description: OK / ошибка
+          content:
+            application/json:
+              schema:
+                oneOf:
+                - $ref: '#/components/schemas/ReplaceOptionsResponse'
+                - $ref: '#/components/schemas/Error'
+        '429':
+          description: Лимит запросов превышен. Повтори запрос после задержки из Retry-After.
+          headers:
+            Retry-After:
+              description: Задержка до повтора, секунды.
+              schema:
+                type: integer
+                minimum: 1
+      operationId: get_replace_options
+  /replace:
+    post:
+      tags:
+      - Замена локации
+      summary: Выполнить замену локации
+      description: 'Успех подтверждается состоянием позиции в базе. При
+
+        `rollout_warning: true` замена ЗАПИСАНА, но конфиг не доехал до части
+
+        серверов — не повторять, обратиться в поддержку. При таймауте проверить
+
+        позицию через `proxys` прежде чем повторять. Денежные варианты
+
+        (`money_move`) требуют права `api_replace_money` у ключа и
+
+        `confirm_money=1` в каждом запросе.
+
+
+        ⚠️ Денежная (кросс-партнёрская) замена ПЕРЕНОСИТ позицию в новый заказ:
+
+        прежний `order_id` для неё перестаёт действовать — обновите его у себя
+
+        на `money.new_order_id` (методы `order`/`proxys` покажут позицию уже под
+
+        новым заказом). Хост, логин, пароль и срок действия не меняются.
+
+        Обычная замена номер заказа не меняет.
+
+        '
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              required:
+              - proxy_id
+              properties:
+                proxy_id:
+                  type: integer
+                msi_id:
+                  type: integer
+                  description: из варианта type=modem
+                server_id:
+                  type: integer
+                  description: из того же варианта
+                network_id:
+                  type: string
+                  description: только makeadsafe-позиции (вариант type=network)
+                network_label:
+                  type: string
+                  description: рекомендуется вместе с network_id
+                confirm_money:
+                  type: integer
+                  enum:
+                  - 1
+                  description: обязателен для money_move-вариантов
+      responses:
+        '200':
+          description: OK / ошибка
+          content:
+            application/json:
+              schema:
+                oneOf:
+                - $ref: '#/components/schemas/ReplaceResponse'
+                - $ref: '#/components/schemas/Error'
+        '429':
+          description: Лимит запросов превышен. Повтори запрос после задержки из Retry-After.
+          headers:
+            Retry-After:
+              description: Задержка до повтора, секунды.
+              schema:
+                type: integer
+                minimum: 1
+      operationId: post_replace
+  /locations:
+    get:
+      tags:
+      - Партнёрам
+      summary: Мои локации (города партнёра)
+      responses:
+        '200':
+          description: OK (у обычного клиента — пустой список)
+          content:
+            application/json:
+              schema:
+                oneOf:
+                - type: object
+                  properties:
+                    code:
+                      type: integer
+                      enum:
+                      - 0
+                    locations:
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          id:
+                            type: integer
+                          name_ru:
+                            type: string
+                          uptime:
+                            type: number
+                            description: '%'
+                          operator:
+                            type: string
+                            description: операторы через запятую
+                - $ref: '#/components/schemas/Error'
+        '429':
+          description: Лимит запросов превышен. Повтори запрос после задержки из Retry-After.
+          headers:
+            Retry-After:
+              description: Задержка до повтора, секунды.
+              schema:
+                type: integer
+                minimum: 1
+      operationId: get_locations
+  /uptime:
+    get:
+      tags:
+      - Партнёрам
+      summary: Журнал падений моих локаций
+      description: ⚠️ Несмотря на имя — список событий «модем упал», вся история без лимита.
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                oneOf:
+                - type: object
+                  properties:
+                    code:
+                      type: integer
+                      enum:
+                      - 0
+                    proxies:
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          datetime:
+                            type: string
+                            example: 2026.08.29, 10:15:00
+                          server:
+                            type: integer
+                          ip:
+                            type: string
+                          city:
+                            type: string
+                          operator:
+                            type: string
+                - $ref: '#/components/schemas/Error'
+        '429':
+          description: Лимит запросов превышен. Повтори запрос после задержки из Retry-After.
+          headers:
+            Retry-After:
+              description: Задержка до повтора, секунды.
+              schema:
+                type: integer
+                minimum: 1
+      operationId: get_uptime
+  /stat_srv:
+    get:
+      tags:
+      - Партнёрам
+      summary: Мои серверы — модемы и активные заказы
+      description: ⚠️ Ключ ответа исторически называется `server` (единственное число).
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                oneOf:
+                - type: object
+                  properties:
+                    code:
+                      type: integer
+                      enum:
+                      - 0
+                    server:
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          id:
+                            type: integer
+                          modem:
+                            type: integer
+                            description: всего слотов
+                          orders:
+                            type: integer
+                            description: активных позиций
+                - $ref: '#/components/schemas/Error'
+        '429':
+          description: Лимит запросов превышен. Повтори запрос после задержки из Retry-After.
+          headers:
+            Retry-After:
+              description: Задержка до повтора, секунды.
+              schema:
+                type: integer
+                minimum: 1
+      operationId: get_stat_srv
+  /server_modems:
+    get:
+      tags:
+      - Партнёрам
+      summary: Занятость модемов моего сервера
+      parameters:
+      - name: sid
+        in: query
+        required: true
+        schema:
+          type: integer
+        description: id своего сервера
+      responses:
+        '200':
+          description: OK / ошибка (доступ только владельцу сервера)
+          content:
+            application/json:
+              schema:
+                oneOf:
+                - type: object
+                  properties:
+                    code:
+                      type: integer
+                      enum:
+                      - 0
+                    server_proxies:
+                      type: array
+                      items:
+                        type: object
+                        description: 'слот модема: ip, статус, по каждому типу — занятость заказами (before,
+                          operator, город)'
+                - $ref: '#/components/schemas/Error'
+        '429':
+          description: Лимит запросов превышен. Повтори запрос после задержки из Retry-After.
+          headers:
+            Retry-After:
+              description: Задержка до повтора, секунды.
+              schema:
+                type: integer
+                minimum: 1
+      operationId: get_server_modems
+components:
+  securitySchemes:
+    apiKey:
+      type: apiKey
+      in: query
+      name: api_key
+      description: Ключ из личного кабинета; принимается и в POST-теле.
+  schemas:
+    MobileOrderState:
+      type: object
+      required:
+      - code
+      - order_id
+      - state
+      - requested_qty
+      - msg
+      - retry_after
+      properties:
+        code:
+          type: integer
+          enum:
+          - 0
+          - 1
+          - 2
+        order_id:
+          type: integer
+        state:
+          type: string
+          enum:
+          - reserved
+          - processing
+          - ready
+          - expired
+          - revoking
+          - refunded
+          - cancelled
+        requested_qty:
+          type: integer
+        msg:
+          type: string
+        retry_after:
+          type: integer
+          description: рекомендуемая задержка опроса в секундах
+    Error:
+      type: object
+      description: '`msg` — у ошибок роутера и валидации параметров; `message` — у
+
+        бизнес-ошибок. Обычно присутствует один из двух ключей; метод `delete`
+
+        отдаёт оба сразу, `set_fingerprint` кладёт и бизнес-ошибки в `msg`.
+
+        '
+      properties:
+        code:
+          type: integer
+          enum:
+          - 1
+        msg:
+          type: string
+        message:
+          type: string
+    NamedItem:
+      type: object
+      properties:
+        id:
+          type: integer
+        name_ru:
+          type: string
+        name_en:
+          type: string
+    CountryScopedItem:
+      type: object
+      properties:
+        id:
+          type: integer
+        country_id:
+          type: integer
+        name_ru:
+          type: string
+        name_en:
+          type: string
+    TypeItem:
+      type: object
+      properties:
+        id:
+          type: integer
+        txtid:
+          type: string
+        parent_id:
+          type: integer
+        name_ru:
+          type: string
+        name_en:
+          type: string
+    PeriodItem:
+      type: object
+      properties:
+        id:
+          type: integer
+        name_ru:
+          type: string
+        name_en:
+          type: string
+        period:
+          type: string
+          description: длительность (строкой из БД)
+    ProxyMobile:
+      type: object
+      description: Мобильная позиция (значения исторически строками).
+      properties:
+        order_id:
+          type: string
+        id:
+          type: string
+        cat_id:
+          type: string
+        ip_modem:
+          type: string
+        ip:
+          type: string
+          description: IP сервера подключения
+        host:
+          type: string
+          description: доменное имя подключения
+        http_port:
+          type: string
+        socks_port:
+          type: string
+        valid_till:
+          type: string
+        username:
+          type: string
+        password:
+          type: string
+        operator_id:
+          type: string
+        city_id:
+          type: string
+        country_id:
+          type: string
+        ip_auth:
+          type: string
+        auto_prolong:
+          type: string
+        comment:
+          type: string
+        change_ip_link:
+          type: string
+          description: ссылка смены IP или пустая строка
+        period_in_min:
+          type: string
+          nullable: true
+        category_id:
+          type: string
+        periods:
+          type: array
+          items:
+            type: string
+    ProxyStatic:
+      type: object
+      properties:
+        order_id:
+          type: string
+        id:
+          type: string
+        cat_id:
+          type: string
+        ip:
+          type: string
+        http_port:
+          type: string
+        socks_port:
+          type: string
+        valid_till:
+          type: string
+        username:
+          type: string
+        password:
+          type: string
+    ProxysItem:
+      type: object
+      description: Элемент списка proxys; мобильная форма содержит дополнительные поля.
+      properties:
+        id:
+          type: integer
+        order_id:
+          type: integer
+        comment:
+          type: string
+        name:
+          type: string
+        sub_name:
+          type: string
+        change_ip_link:
+          type: string
+        country_name:
+          type: string
+        days_left:
+          type: integer
+        valid_till:
+          type: string
+        http_port:
+          type: integer
+        socks_port:
+          type: integer
+        username:
+          type: string
+        password:
+          type: string
+        server_ip:
+          type: string
+          description: у немобильных — IP позиции (историческое поведение)
+        ip_auth:
+          type: string
+        mobile_operator:
+          type: string
+        city:
+          type: string
+        is_mobile:
+          type: integer
+        host_name:
+          type: string
+        period_in_min:
+          type: integer
+          nullable: true
+    ReplaceOption:
+      type: object
+      properties:
+        type:
+          type: string
+          enum:
+          - modem
+          - network
+        msi_id:
+          type: integer
+        server_id:
+          type: integer
+        server_name:
+          type: string
+        operator:
+          type: string
+        city:
+          type: string
+        group:
+          type: integer
+          enum:
+          - 0
+          - 1
+          - 2
+          description: 0 — тот же сервер; 1 — другой сервер, порты сохранятся; 2 — порты сменятся
+        uptime:
+          type: number
+          description: аптайм локации за 7 дней, %
+        avg_speed_mbit:
+          type: number
+          nullable: true
+        ip_check:
+          type: boolean
+        port_changes:
+          type: boolean
+        money_move:
+          type: boolean
+          description: кросс-партнёрская замена с перерасчётом
+        allowed_for_this_key:
+          type: boolean
+        network_id:
+          type: string
+          description: только type=network
+        network_label:
+          type: string
+          description: только type=network
+    ReplaceOptionsResponse:
+      type: object
+      properties:
+        code:
+          type: integer
+          enum:
+          - 0
+        proxy_id:
+          type: integer
+        money_allowed:
+          type: boolean
+        options:
+          type: array
+          items:
+            $ref: '#/components/schemas/ReplaceOption'
+    ReplaceResponse:
+      type: object
+      properties:
+        code:
+          type: integer
+          enum:
+          - 0
+        replaced:
+          type: boolean
+        proxy:
+          type: object
+          properties:
+            id:
+              type: integer
+            host:
+              type: string
+            http_port:
+              type: integer
+            socks_port:
+              type: integer
+            port_changed:
+              type: boolean
+            username:
+              type: string
+            password:
+              type: string
+            city:
+              type: string
+            operator:
+              type: string
+        money:
+          type: object
+          nullable: true
+          description: заполнено только для money_move-замен
+          properties:
+            refund_moved:
+              type: number
+              description: перенесённая сумма, ₽
+            paid_days:
+              type: integer
+              nullable: true
+            new_order_id:
+              type: integer
+              description: позиция теперь числится в ЭТОМ заказе — прежний order_id для неё недействителен
+        rollout_warning:
+          type: boolean

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://frigate-proxy.github.io/sitemap.xml

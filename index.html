@@ -1,0 +1,1884 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frigate Proxy — API мобильных и серверных прокси</title>
+<meta name="description" content="Официальная документация Frigate Proxy (frigate-proxy): API мобильных и серверных прокси, каталог, заказы, продление и замена локации. Примеры cURL и OpenAPI.">
+<link rel="canonical" href="https://frigate-proxy.github.io/">
+<meta property="og:type" content="website"><meta property="og:title" content="Frigate Proxy API">
+<meta property="og:url" content="https://frigate-proxy.github.io/"><meta property="og:description" content="Официальная документация Frigate Proxy: методы API, параметры и примеры интеграции."><meta name="twitter:card" content="summary">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="stylesheet" href="assets/style.css"><script defer src="assets/app.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Frigate Proxy API — документация мобильных и серверных прокси", "inLanguage": "ru", "url": "https://frigate-proxy.github.io/", "mainEntityOfPage": "https://frigate-proxy.github.io/", "author": {"@type": "Organization", "name": "Frigate Proxy", "url": "https://frigate-proxy.com/", "sameAs": ["https://github.com/frigate-proxy"]}}</script>
+</head><body>
+<a class="skip" href="#overview">Перейти к документации</a>
+<header><a class="brand" href="https://frigate-proxy.com/">Frigate Proxy</a><span>Документация API</span>
+<nav aria-label="Основная"><a href="openapi.yaml" download>OpenAPI YAML</a><a href="https://frigate-proxy.com/ru/develops">Получить API-ключ</a></nav></header>
+<div class="layout"><aside>
+<search hidden id="search-panel"><label for="method-search">Найти метод</label><input id="method-search" type="search" placeholder="Например, balance" aria-controls="reference"><p id="search-status" role="status"></p></search>
+<nav aria-label="Методы API"><a class="overview-link" href="#overview">Начало работы</a><details open class="nav-group"><summary>Аккаунт</summary><ul><li><a href="#get-balance" data-nav="get-balance"><span class="method get">GET</span> /balance</a></li><li><a href="#get-ip-chek" data-nav="get-ip-chek"><span class="method get">GET</span> /ip-chek</a></li></ul></details><details open class="nav-group"><summary>Справочники</summary><ul><li><a href="#get-types" data-nav="get-types"><span class="method get">GET</span> /types</a></li><li><a href="#get-categories" data-nav="get-categories"><span class="method get">GET</span> /categories</a></li><li><a href="#get-prices" data-nav="get-prices"><span class="method get">GET</span> /prices</a></li><li><a href="#get-countries" data-nav="get-countries"><span class="method get">GET</span> /countries</a></li><li><a href="#get-operators" data-nav="get-operators"><span class="method get">GET</span> /operators</a></li><li><a href="#get-cities" data-nav="get-cities"><span class="method get">GET</span> /cities</a></li><li><a href="#get-periods" data-nav="get-periods"><span class="method get">GET</span> /periods</a></li><li><a href="#get-periods_for_types" data-nav="get-periods_for_types"><span class="method get">GET</span> /periods_for_types</a></li><li><a href="#get-all_parameters" data-nav="get-all_parameters"><span class="method get">GET</span> /all_parameters</a></li></ul></details><details open class="nav-group"><summary>Каталог и наличие</summary><ul><li><a href="#get-available_mobile_proxy" data-nav="get-available_mobile_proxy"><span class="method get">GET</span> /available_mobile_proxy</a></li><li><a href="#get-all_available_mobile_proxy" data-nav="get-all_available_mobile_proxy"><span class="method get">GET</span> /all_available_mobile_proxy</a></li></ul></details><details open class="nav-group"><summary>Заказ и оплата</summary><ul><li><a href="#get-buy" data-nav="get-buy"><span class="method get">GET</span> /buy</a></li><li><a href="#get-basket" data-nav="get-basket"><span class="method get">GET</span> /basket</a></li><li><a href="#get-basketlist" data-nav="get-basketlist"><span class="method get">GET</span> /basketlist</a></li><li><a href="#get-coupon" data-nav="get-coupon"><span class="method get">GET</span> /coupon</a></li><li><a href="#get-pay" data-nav="get-pay"><span class="method get">GET</span> /pay</a></li><li><a href="#get-prolong" data-nav="get-prolong"><span class="method get">GET</span> /prolong</a></li><li><a href="#get-delete" data-nav="get-delete"><span class="method get">GET</span> /delete</a></li><li><a href="#get-deposits" data-nav="get-deposits"><span class="method get">GET</span> /deposits</a></li><li><a href="#get-deposit_status" data-nav="get-deposit_status"><span class="method get">GET</span> /deposit_status</a></li><li><a href="#get-orders_status" data-nav="get-orders_status"><span class="method get">GET</span> /orders_status</a></li><li><a href="#get-order_deposit_info" data-nav="get-order_deposit_info"><span class="method get">GET</span> /order_deposit_info</a></li></ul></details><details open class="nav-group"><summary>Прокси</summary><ul><li><a href="#get-order" data-nav="get-order"><span class="method get">GET</span> /order</a></li><li><a href="#get-proxy" data-nav="get-proxy"><span class="method get">GET</span> /proxy</a></li><li><a href="#get-proxys" data-nav="get-proxys"><span class="method get">GET</span> /proxys</a></li><li><a href="#get-orders_items" data-nav="get-orders_items"><span class="method get">GET</span> /orders_items</a></li><li><a href="#get-ip_auth" data-nav="get-ip_auth"><span class="method get">GET</span> /ip_auth</a></li><li><a href="#get-period_for_mobile_proxy" data-nav="get-period_for_mobile_proxy"><span class="method get">GET</span> /period_for_mobile_proxy</a></li><li><a href="#get-set_fingerprint" data-nav="get-set_fingerprint"><span class="method get">GET</span> /set_fingerprint</a></li></ul></details><details open class="nav-group"><summary>Замена локации</summary><ul><li><a href="#get-replace_options" data-nav="get-replace_options"><span class="method get">GET</span> /replace_options</a></li><li><a href="#post-replace" data-nav="post-replace"><span class="method post">POST</span> /replace</a></li></ul></details><details open class="nav-group"><summary>Партнёрам</summary><ul><li><a href="#get-locations" data-nav="get-locations"><span class="method get">GET</span> /locations</a></li><li><a href="#get-uptime" data-nav="get-uptime"><span class="method get">GET</span> /uptime</a></li><li><a href="#get-stat_srv" data-nav="get-stat_srv"><span class="method get">GET</span> /stat_srv</a></li><li><a href="#get-server_modems" data-nav="get-server_modems"><span class="method get">GET</span> /server_modems</a></li></ul></details><a class="overview-link" href="#models">Схемы данных</a></nav>
+</aside><main id="reference">
+<h1 id="overview" tabindex="-1">Frigate Proxy API</h1>
+<p class="intro">API мобильных и серверных прокси для интеграции с твоими приложениями.</p>
+<p>37 методов. Формат ответов — JSON. Базовый адрес:</p>
+<pre tabindex="0" role="region" aria-label="Базовый адрес API"><code>https://frigate-proxy.com/ru/api/</code></pre>
+<p>Также поддерживается языковой сегмент <code>/en/api/</code>.</p>
+<section><h2>Первый запрос</h2>
+<p>Получи ключ в <a href="https://frigate-proxy.com/ru/develops">личном кабинете</a> и сохрани его в переменную окружения <code>FRIGATE_API_KEY</code>. Пример чтения баланса:</p>
+<pre tabindex="0" role="region" aria-label="Первый запрос к API"><code>curl --get \
+  https://frigate-proxy.com/ru/api/balance \
+  --data-urlencode &quot;api_key=$FRIGATE_API_KEY&quot;</code></pre>
+<p>Если для ключа включён список разрешённых IP, отправляй запрос с одного из этих адресов. Ключ используется на стороне твоего приложения и не нужен для просмотра документации.</p>
+</section>
+<section><h2>Ответы и ограничения</h2>
+<p>У большинства методов успех обозначается <code>code: 0</code>, ошибка — <code>code: 1</code>. Текст ошибки может находиться в <code>msg</code> или <code>message</code>. Исключения описаны у соответствующего метода.</p>
+<p>Общий лимит — 120 запросов в минуту на ключ. При ответе HTTP <code>429</code> учитывай заголовок <code>Retry-After</code> и повтори запрос после указанной задержки.</p>
+<p>Некоторые исторические методы изменяют данные через GET. Перед их вызовом проверяй параметры; автоматический повтор оплаты или замены может быть нежелателен.</p>
+</section>
+<p id="no-results" hidden>Методы не найдены. Попробуй другое название или очисти поиск.</p>
+<section class="api-group"><h2 id="group-0">Аккаунт</h2><article class="endpoint" id="get-balance" data-search="/balance баланс аккаунта  аккаунт"><p class="route"><span class="method get">GET</span> <code>/ru/api/balance</code></p><h3>Баланс аккаунта</h3><div class="description"></div><div class="table-wrap" tabindex="0" role="region" aria-label="Параметры запроса"><table><caption>Параметры запроса</caption><thead><tr><th scope="col">Параметр</th><th scope="col">Тип</th><th scope="col">Обязателен</th><th scope="col">Описание</th></tr></thead><tbody><tr><th scope="row"><code>api_key</code></th><td>string</td><td>Да</td><td>Ключ из личного кабинета.</td></tr></tbody></table></div><h4>Пример cURL</h4><pre tabindex="0" role="region" aria-label="Пример cURL /balance"><code>curl --get \
+  https://frigate-proxy.com/ru/api/balance \
+  --data-urlencode &quot;api_key=$FRIGATE_API_KEY&quot;</code></pre><button type="button" class="copy" data-copy aria-label="Копировать cURL для /balance" hidden>Копировать cURL</button><details><summary>Ответ 200 · application/json</summary><p>OK / ошибка</p><pre tabindex="0" role="region" aria-label="Схема ответа /balance"><code>{
+  &quot;oneOf&quot;: [
+    {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;code&quot;: {
+          &quot;type&quot;: &quot;integer&quot;,
+          &quot;enum&quot;: [
+            0
+          ]
+        },
+        &quot;balance&quot;: {
+          &quot;oneOf&quot;: [
+            {
+              &quot;type&quot;: &quot;string&quot;
+            },
+            {
+              &quot;type&quot;: &quot;number&quot;
+            }
+          ],
+          &quot;description&quot;: &quot;Баланс в рублях. Может возвращаться числовой строкой.&quot;
+        }
+      }
+    },
+    {
+      &quot;$ref&quot;: &quot;#/components/schemas/Error&quot;
+    }
+  ]
+}</code></pre></details></article><article class="endpoint" id="get-ip-chek" data-search="/ip-chek ip вызывающего (как его видит сервер) ⚠️ имя метода именно `ip-chek` (историческое написание). учитывает
+заголовки client-ip/x-forwarded-for, которые может подделать сам клиент;
+за cdn может вернуть ip фронта. для настройки белого списка `api_ips`
+ориентируйтесь на ip из текста ошибки `access is restricted for ip`.
+ аккаунт"><p class="route"><span class="method get">GET</span> <code>/ru/api/ip-chek</code></p><h3>IP вызывающего (как его видит сервер)</h3><div class="description">⚠️ Имя метода именно <code>ip-chek</code> (историческое написание). Учитывает
+заголовки Client-IP/X-Forwarded-For, которые может подделать сам клиент;
+за CDN может вернуть IP фронта. Для настройки белого списка <code>api_ips</code>
+ориентируйтесь на IP из текста ошибки <code>access is restricted for ip</code>.
+</div><div class="table-wrap" tabindex="0" role="region" aria-label="Параметры запроса"><table><caption>Параметры запроса</caption><thead><tr><th scope="col">Параметр</th><th scope="col">Тип</th><th scope="col">Обязателен</th><th scope="col">Описание</th></tr></thead><tbody><tr><th scope="row"><code>api_key</code></th><td>string</td><td>Да</td><td>Ключ из личного кабинета.</td></tr></tbody></table></div><h4>Пример cURL</h4><pre tabindex="0" role="region" aria-label="Пример cURL /ip-chek"><code>curl --get \
+  https://frigate-proxy.com/ru/api/ip-chek \
+  --data-urlencode &quot;api_key=$FRIGATE_API_KEY&quot;</code></pre><button type="button" class="copy" data-copy aria-label="Копировать cURL для /ip-chek" hidden>Копировать cURL</button><details><summary>Ответ 200 · application/json</summary><p>OK</p><pre tabindex="0" role="region" aria-label="Схема ответа /ip-chek"><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;code&quot;: {
+      &quot;type&quot;: &quot;integer&quot;,
+      &quot;enum&quot;: [
+        0
+      ]
+    },
+    &quot;ip&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    }
+  }
+}</code></pre></details></article></section><section class="api-group"><h2 id="group-1">Справочники</h2><article class="endpoint" id="get-types" data-search="/types типы (тарифы) прокси все видимые типы с `parent != 0`, включая немобильные. справочники"><p class="route"><span class="method get">GET</span> <code>/ru/api/types</code></p><h3>Типы (тарифы) прокси</h3><div class="description">Все видимые типы с <code>parent != 0</code>, включая немобильные.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Параметры запроса"><table><caption>Параметры запроса</caption><thead><tr><th scope="col">Параметр</th><th scope="col">Тип</th><th scope="col">Обязателен</th><th scope="col">Описание</th></tr></thead><tbody><tr><th scope="row"><code>api_key</code></th><td>string</td><td>Да</td><td>Ключ из личного кабинета.</td></tr></tbody></table></div><h4>Пример cURL</h4><pre tabindex="0" role="region" aria-label="Пример cURL /types"><code>curl --get \
+  https://frigate-proxy.com/ru/api/types \
+  --data-urlencode &quot;api_key=$FRIGATE_API_KEY&quot;</code></pre><button type="button" class="copy" data-copy aria-label="Копировать cURL для /types" hidden>Копировать cURL</button><details><summary>Ответ 200 · application/json</summary><p>OK / ошибка</p><pre tabindex="0" role="region" aria-label="Схема ответа /types"><code>{
+  &quot;oneOf&quot;: [
+    {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;code&quot;: {
+          &quot;type&quot;: &quot;integer&quot;,
+          &quot;enum&quot;: [
+            0
+          ]
+        },
+        &quot;types&quot;: {
+          &quot;type&quot;: &quot;array&quot;,
+          &quot;items&quot;: {
+            &quot;$ref&quot;: &quot;#/components/schemas/TypeItem&quot;
+          }
+        }
+      }
+    },
+    {
+      &quot;$ref&quot;: &quot;#/components/schemas/Error&quot;
+    }
+  ]
+}</code></pre></details></article><article class="endpoint" id="get-categories" data-search="/categories категории мобильных прокси (корневые типы) ⚠️ ключ ответа исторически называется `types`, не `categories`. справочники"><p class="route"><span class="method get">GET</span> <code>/ru/api/categories</code></p><h3>Категории мобильных прокси (корневые типы)</h3><div class="description">⚠️ Ключ ответа исторически называется <code>types</code>, не <code>categories</code>.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Параметры запроса"><table><caption>Параметры запроса</caption><thead><tr><th scope="col">Параметр</th><th scope="col">Тип</th><th scope="col">Обязателен</th><th scope="col">Описание</th></tr></thead><tbody><tr><th scope="row"><code>api_key</code></th><td>string</td><td>Да</td><td>Ключ из личного кабинета.</td></tr></tbody></table></div><h4>Пример cURL</h4><pre tabindex="0" role="region" aria-label="Пример cURL /categories"><code>curl --get \
+  https://frigate-proxy.com/ru/api/categories \
+  --data-urlencode &quot;api_key=$FRIGATE_API_KEY&quot;</code></pre><button type="button" class="copy" data-copy aria-label="Копировать cURL для /categories" hidden>Копировать cURL</button><details><summary>Ответ 200 · application/json</summary><p>OK / ошибка</p><pre tabindex="0" role="region" aria-label="Схема ответа /categories"><code>{
+  &quot;oneOf&quot;: [
+    {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;code&quot;: {
+          &quot;type&quot;: &quot;integer&quot;,
+          &quot;enum&quot;: [
+            0
+          ]
+        },
+        &quot;types&quot;: {
+          &quot;type&quot;: &quot;array&quot;,
+          &quot;items&quot;: {
+            &quot;$ref&quot;: &quot;#/components/schemas/TypeItem&quot;
+          }
+        }
+      }
+    },
+    {
+      &quot;$ref&quot;: &quot;#/components/schemas/Error&quot;
+    }
+  ]
+}</code></pre></details></article><article class="endpoint" id="get-prices" data-search="/prices прайс — все ценовые ступени вся таблица цен (тип × период × страна × ступень количества), в рублях за единицу. справочники"><p class="route"><span class="method get">GET</span> <code>/ru/api/prices</code></p><h3>Прайс — все ценовые ступени</h3><div class="description">Вся таблица цен (тип × период × страна × ступень количества), в рублях за единицу.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Параметры запроса"><table><caption>Параметры запроса</caption><thead><tr><th scope="col">Параметр</th><th scope="col">Тип</th><th scope="col">Обязателен</th><th scope="col">Описание</th></tr></thead><tbody><tr><th scope="row"><code>api_key</code></th><td>string</td><td>Да</td><td>Ключ из личного кабинета.</td></tr></tbody></table></div><h4>Пример cURL</h4><pre tabindex="0" role="region" aria-label="Пример cURL /prices"><code>curl --get \
+  https://frigate-proxy.com/ru/api/prices \
+  --data-urlencode &quot;api_key=$FRIGATE_API_KEY&quot;</code></pre><button type="button" class="copy" data-copy aria-label="Копировать cURL для /prices" hidden>Копировать cURL</button><details><summary>Ответ 200 · application/json</summary><p>OK / ошибка</p><pre tabindex="0" role="region" aria-label="Схема ответа /prices"><code>{
+  &quot;oneOf&quot;: [
+    {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;code&quot;: {
+          &quot;type&quot;: &quot;integer&quot;,
+          &quot;enum&quot;: [
+            0
+          ]
+        },
+        &quot;prices&quot;: {
+          &quot;type&quot;: &quot;array&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;object&quot;,
+            &quot;properties&quot;: {
+              &quot;cat_id&quot;: {
+                &quot;type&quot;: &quot;integer&quot;,
+                &quot;description&quot;: &quot;id типа (item_id)&quot;
+              },
+              &quot;period_id&quot;: {
+                &quot;type&quot;: &quot;integer&quot;
+              },
+              &quot;qty&quot;: {
+                &quot;type&quot;: &quot;integer&quot;,
+                &quot;description&quot;: &quot;ступень: цена действует от этого количества&quot;
+              },
+              &quot;country_id&quot;: {
+                &quot;type&quot;: &quot;integer&quot;
+              },
+              &quot;cost&quot;: {
+                &quot;type&quot;: &quot;integer&quot;,
+                &quot;description&quot;: &quot;цена за единицу, ₽&quot;
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      &quot;$ref&quot;: &quot;#/components/schemas/Error&quot;
+    }
+  ]
+}</code></pre></details></article><article class="endpoint" id="get-countries" data-search="/countries страны  справочники"><p class="route"><span class="method get">GET</span> <code>/ru/api/countries</code></p><h3>Страны</h3><div class="description"></div><div class="table-wrap" tabindex="0" role="region" aria-label="Параметры запроса"><table><caption>Параметры запроса</caption><thead><tr><th scope="col">Параметр</th><th scope="col">Тип</th><th scope="col">Обязателен</th><th scope="col">Описание</th></tr></thead><tbody><tr><th scope="row"><code>api_key</code></th><td>string</td><td>Да</td><td>Ключ из личного кабинета.</td></tr></tbody></table></div><h4>Пример cURL</h4><pre tabindex="0" role="region" aria-label="Пример cURL /countries"><code>curl --get \
+  https://frigate-proxy.com/ru/api/countries \
+  --data-urlencode &quot;api_key=$FRIGATE_API_KEY&quot;</code></pre><button type="button" class="copy" data-copy aria-label="Копировать cURL для /countries" hidden>Копировать cURL</button><details><summary>Ответ 200 · application/json</summary><p>OK / ошибка</p><pre tabindex="0" role="region" aria-label="Схема ответа /countries"><code>{
+  &quot;oneOf&quot;: [
+    {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;code&quot;: {
+          &quot;type&quot;: &quot;integer&quot;,
+          &quot;enum&quot;: [
+            0
+          ]
+        },
+        &quot;countries&quot;: {
+          &quot;type&quot;: &quot;array&quot;,
+          &quot;items&quot;: {
+            &quot;$ref&quot;: &quot;#/components/schemas/NamedItem&quot;
+          }
+        }
+      }
+    },
+    {
+      &quot;$ref&quot;: &quot;#/components/schemas/Error&quot;
+    }
+  ]
+}</code></pre></details></article><article class="endpoint" id="get-operators" data-search="/operators мобильные операторы  справочники"><p class="route"><span class="method get">GET</span> <code>/ru/api/operators</code></p><h3>Мобильные операторы</h3><div class="description"></div><div class="table-wrap" tabindex="0" role="region" aria-label="Параметры запроса"><table><caption>Параметры запроса</caption><thead><tr><th scope="col">Параметр</th><th scope="col">Тип</th><th scope="col">Обязателен</th><th scope="col">Описание</th></tr></thead><tbody><tr><th scope="row"><code>api_key</code></th><td>string</td><td>Да</td><td>Ключ из личного кабинета.</td></tr></tbody></table></div><h4>Пример cURL</h4><pre tabindex="0" role="region" aria-label="Пример cURL /operators"><code>curl --get \
+  https://frigate-proxy.com/ru/api/operators \
+  --data-urlencode &quot;api_key=$FRIGATE_API_KEY&quot;</code></pre><button type="button" class="copy" data-copy aria-label="Копировать cURL для /operators" hidden>Копировать cURL</button><details><summary>Ответ 200 · application/json</summary><p>OK / ошибка</p><pre tabindex="0" role="region" aria-label="Схема ответа /operators"><code>{
+  &quot;oneOf&quot;: [
+    {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;code&quot;: {
+          &quot;type&quot;: &quot;integer&quot;,
+          &quot;enum&quot;: [
+            0
+          ]
+        },
+        &quot;operators&quot;: {
+          &quot;type&quot;: &quot;array&quot;,
+          &quot;items&quot;: {
+            &quot;$ref&quot;: &quot;#/components/schemas/CountryScopedItem&quot;
+          }
+        }
+      }
+    },
+    {
+      &quot;$ref&quot;: &quot;#/components/schemas/Error&quot;
+    }
+  ]
+}</code></pre></details></article><article class="endpoint" id="get-cities" data-search="/cities города  справочники"><p class="route"><span class="method get">GET</span> <code>/ru/api/cities</code></p><h3>Города</h3><div class="description"></div><div class="table-wrap" tabindex="0" role="region" aria-label="Параметры запроса"><table><caption>Параметры запроса</caption><thead><tr><th scope="col">Параметр</th><th scope="col">Тип</th><th scope="col">Обязателен</th><th scope="col">Описание</th></tr></thead><tbody><tr><th scope="row"><code>api_key</code></th><td>string</td><td>Да</td><td>Ключ из личного кабинета.</td></tr></tbody></table></div><h4>Пример cURL</h4><pre tabindex="0" role="region" aria-label="Пример cURL /cities"><code>curl --get \
+  https://frigate-proxy.com/ru/api/cities \
+  --data-urlencode &quot;api_key=$FRIGATE_API_KEY&quot;</code></pre><button type="button" class="copy" data-copy aria-label="Копировать cURL для /cities" hidden>Копировать cURL</button><details><summary>Ответ 200 · application/json</summary><p>OK / ошибка</p><pre tabindex="0" role="region" aria-label="Схема ответа /cities"><code>{
+  &quot;oneOf&quot;: [
+    {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;code&quot;: {
+          &quot;type&quot;: &quot;integer&quot;,
+          &quot;enum&quot;: [
+            0
+          ]
+        },
+        &quot;cities&quot;: {
+          &quot;type&quot;: &quot;array&quot;,
+          &quot;items&quot;: {
+            &quot;$ref&quot;: &quot;#/components/schemas/CountryScopedItem&quot;
+          }
+        }
+      }
+    },
+    {
+      &quot;$ref&quot;: &quot;#/components/schemas/Error&quot;
+    }
+  ]
+}</code></pre></details></article><article class="endpoint" id="get-periods" data-search="/periods периоды аренды  справочники"><p class="route"><span class="method get">GET</span> <code>/ru/api/periods</code></p><h3>Периоды аренды</h3><div class="description"></div><div class="table-wrap" tabindex="0" role="region" aria-label="Параметры запроса"><table><caption>Параметры запроса</caption><thead><tr><th scope="col">Параметр</th><th scope="col">Тип</th><th scope="col">Обязателен</th><th scope="col">Описание</th></tr></thead><tbody><tr><th scope="row"><code>api_key</code></th><td>string</td><td>Да</td><td>Ключ из личного кабинета.</td></tr></tbody></table></div><h4>Пример cURL</h4><pre tabindex="0" role="region" aria-label="Пример cURL /periods"><code>curl --get \
+  https://frigate-proxy.com/ru/api/periods \
+  --data-urlencode &quot;api_key=$FRIGATE_API_KEY&quot;</code></pre><button type="button" class="copy" data-copy aria-label="Копировать cURL для /periods" hidden>Копировать cURL</button><details><summary>Ответ 200 · application/json</summary><p>OK (пустой список — тоже code 0)</p><pre tabindex="0" role="region" aria-label="Схема ответа /periods"><code>{
+  &quot;oneOf&quot;: [
+    {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;code&quot;: {
+          &quot;type&quot;: &quot;integer&quot;,
+          &quot;enum&quot;: [
+            0
+          ]
+        },
+        &quot;periods&quot;: {
+          &quot;type&quot;: &quot;array&quot;,
+          &quot;items&quot;: {
+            &quot;$ref&quot;: &quot;#/components/schemas/PeriodItem&quot;
+          }
+        }
+      }
+    },
+    {
+      &quot;$ref&quot;: &quot;#/components/schemas/Error&quot;
+    }
+  ]
+}</code></pre></details></article><article class="endpoint" id="get-periods_for_types" data-search="/periods_for_types периоды, доступные типу  справочники"><p class="route"><span class="method get">GET</span> <code>/ru/api/periods_for_types</code></p><h3>Периоды, доступные типу</h3><div class="description"></div><div class="table-wrap" tabindex="0" role="region" aria-label="Параметры запроса"><table><caption>Параметры запроса</caption><thead><tr><th scope="col">Параметр</th><th scope="col">Тип</th><th scope="col">Обязателен</th><th scope="col">Описание</th></tr></thead><tbody><tr><th scope="row"><code>api_key</code></th><td>string</td><td>Да</td><td>Ключ из личного кабинета.</td></tr><tr><th scope="row"><code>type</code></th><td>integer</td><td>Да</td><td>id типа; 0 отвергается как «не передан»</td></tr></tbody></table></div><h4>Пример cURL</h4><pre tabindex="0" role="region" aria-label="Пример cURL /periods_for_types"><code>curl --get \
+  https://frigate-proxy.com/ru/api/periods_for_types \
+  --data-urlencode &quot;api_key=$FRIGATE_API_KEY&quot; \
+  --data-urlencode type=1</code></pre><button type="button" class="copy" data-copy aria-label="Копировать cURL для /periods_for_types" hidden>Копировать cURL</button><details><summary>Ответ 200 · application/json</summary><p>OK / ошибка</p><pre tabindex="0" role="region" aria-label="Схема ответа /periods_for_types"><code>{
+  &quot;oneOf&quot;: [
+    {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;code&quot;: {
+          &quot;type&quot;: &quot;integer&quot;,
+          &quot;enum&quot;: [
+            0
+          ]
+        },
+        &quot;types&quot;: {
+          &quot;type&quot;: &quot;integer&quot;,
+          &quot;description&quot;: &quot;эхо переданного type&quot;
+        },
+        &quot;periods&quot;: {
+          &quot;type&quot;: &quot;array&quot;,
+          &quot;items&quot;: {
+            &quot;$ref&quot;: &quot;#/components/schemas/PeriodItem&quot;
+          }
+        }
+      }
+    },
+    {
+      &quot;$ref&quot;: &quot;#/components/schemas/Error&quot;
+    }
+  ]
+}</code></pre></details></article><article class="endpoint" id="get-all_parameters" data-search="/all_parameters все справочники одним вызовом categories + types + periods + cities + operators + countries. кэша нет — не дёргать чаще необходимого. справочники"><p class="route"><span class="method get">GET</span> <code>/ru/api/all_parameters</code></p><h3>Все справочники одним вызовом</h3><div class="description">categories + types + periods + cities + operators + countries. Кэша нет — не дёргать чаще необходимого.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Параметры запроса"><table><caption>Параметры запроса</caption><thead><tr><th scope="col">Параметр</th><th scope="col">Тип</th><th scope="col">Обязателен</th><th scope="col">Описание</th></tr></thead><tbody><tr><th scope="row"><code>api_key</code></th><td>string</td><td>Да</td><td>Ключ из личного кабинета.</td></tr></tbody></table></div><h4>Пример cURL</h4><pre tabindex="0" role="region" aria-label="Пример cURL /all_parameters"><code>curl --get \
+  https://frigate-proxy.com/ru/api/all_parameters \
+  --data-urlencode &quot;api_key=$FRIGATE_API_KEY&quot;</code></pre><button type="button" class="copy" data-copy aria-label="Копировать cURL для /all_parameters" hidden>Копировать cURL</button><details><summary>Ответ 200 · application/json</summary><p>OK / ошибка</p><pre tabindex="0" role="region" aria-label="Схема ответа /all_parameters"><code>{
+  &quot;oneOf&quot;: [
+    {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;code&quot;: {
+          &quot;type&quot;: &quot;integer&quot;,
+          &quot;enum&quot;: [
+            0
+          ]
+        },
+        &quot;categories&quot;: {
+          &quot;type&quot;: &quot;array&quot;,
+          &quot;items&quot;: {
+            &quot;$ref&quot;: &quot;#/components/schemas/TypeItem&quot;
+          }
+        },
+        &quot;types&quot;: {
+          &quot;type&quot;: &quot;array&quot;,
+          &quot;items&quot;: {
+            &quot;$ref&quot;: &quot;#/components/schemas/TypeItem&quot;
+          }
+        },
+        &quot;periods&quot;: {
+          &quot;type&quot;: &quot;array&quot;,
+          &quot;items&quot;: {
+            &quot;$ref&quot;: &quot;#/components/schemas/PeriodItem&quot;
+          }
+        },
+        &quot;cities&quot;: {
+          &quot;type&quot;: &quot;array&quot;,
+          &quot;items&quot;: {
+            &quot;$ref&quot;: &quot;#/components/schemas/CountryScopedItem&quot;
+          }
+        },
+        &quot;operators&quot;: {
+          &quot;type&quot;: &quot;array&quot;,
+          &quot;items&quot;: {
+            &quot;$ref&quot;: &quot;#/components/schemas/CountryScopedItem&quot;
+          }
+        },
+        &quot;countries&quot;: {
+          &quot;type&quot;: &quot;array&quot;,
+          &quot;items&quot;: {
+            &quot;$ref&quot;: &quot;#/components/schemas/NamedItem&quot;
+          }
+        }
+      }
+    },
+    {
+      &quot;$ref&quot;: &quot;#/components/schemas/Error&quot;
+    }
+  ]
+}</code></pre></details></article></section><section class="api-group"><h2 id="group-2">Каталог и наличие</h2><article class="endpoint" id="get-available_mobile_proxy" data-search="/available_mobile_proxy наличие мобильных прокси по типу для собственных индивидуальных, элитных и общих прокси наличие пересчитывается по текущим
+ресурсам и активным арендам. учитываются разрешённые страны, состояние модемов и
+цены на доступные периоды для минимального количества заказа. число `num` — снимок
+наличия; этот запрос не закрепляет прокси за клиентом.
+для общего доступа считаются свободные слоты с лимитом 10 клиентов на модем.
+внешние тарифы используют прежний расчёт.
+ каталог и наличие"><p class="route"><span class="method get">GET</span> <code>/ru/api/available_mobile_proxy</code></p><h3>Наличие мобильных прокси по типу</h3><div class="description">Для собственных индивидуальных, элитных и общих прокси наличие пересчитывается по текущим
+ресурсам и активным арендам. Учитываются разрешённые страны, состояние модемов и
+цены на доступные периоды для минимального количества заказа. Число <code>num</code> — снимок
+наличия; этот запрос не закрепляет прокси за клиентом.
+Для общего доступа считаются свободные слоты с лимитом 10 клиентов на модем.
+Внешние тарифы используют прежний расчёт.
+</div><div class="table-wrap" tabindex="0" role="region" aria-label="Параметры запроса"><table><caption>Параметры запроса</caption><thead><tr><th scope="col">Параметр</th><th scope="col">Тип</th><th scope="col">Обязателен</th><th scope="col">Описание</th></tr></thead><tbody><tr><th scope="row"><code>api_key</code></th><td>string</td><td>Да</td><td>Ключ из личного кабинета.</td></tr><tr><th scope="row"><code>type</code></th><td>integer</td><td>Да</td><td>id типа (75/88 — элитные, 82 — шаред)</td></tr></tbody></table></div><h4>Пример cURL</h4><pre tabindex="0" role="region" aria-label="Пример cURL /available_mobile_proxy"><code>curl --get \
+  https://frigate-proxy.com/ru/api/available_mobile_proxy \
+  --data-urlencode &quot;api_key=$FRIGATE_API_KEY&quot; \
+  --data-urlencode type=1</code></pre><button type="button" class="copy" data-copy aria-label="Копировать cURL для /available_mobile_proxy" hidden>Копировать cURL</button><details><summary>Ответ 200 · application/json</summary><p>OK / ошибка</p><pre tabindex="0" role="region" aria-label="Схема ответа /available_mobile_proxy"><code>{
+  &quot;oneOf&quot;: [
+    {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;code&quot;: {
+          &quot;type&quot;: &quot;integer&quot;,
+          &quot;enum&quot;: [
+            0
+          ]
+        },
+        &quot;type&quot;: {
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;available&quot;: {
+          &quot;type&quot;: &quot;array&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;object&quot;,
+            &quot;properties&quot;: {
+              &quot;operator&quot;: {
+                &quot;type&quot;: &quot;integer&quot;
+              },
+              &quot;city&quot;: {
+                &quot;type&quot;: &quot;integer&quot;
+              },
+              &quot;country&quot;: {
+                &quot;type&quot;: &quot;integer&quot;
+              },
+              &quot;num&quot;: {
+                &quot;type&quot;: &quot;integer&quot;,
+                &quot;description&quot;: &quot;сколько доступно&quot;
+              },
+              &quot;periods&quot;: {
+                &quot;type&quot;: &quot;array&quot;,
+                &quot;items&quot;: {
+                  &quot;type&quot;: &quot;string&quot;
+                },
+                &quot;description&quot;: &quot;id периодов (исторически строками)&quot;
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      &quot;$ref&quot;: &quot;#/components/schemas/Error&quot;
+    }
+  ]
+}</code></pre></details></article><article class="endpoint" id="get-all_available_mobile_proxy" data-search="/all_available_mobile_proxy наличие по всем типам сразу ⚠️ исторический контракт — ответ без обёртки `code`: сразу json-массив.
+собственные индивидуальные, элитные и общие прокси пересчитываются тем же правилом,
+что и `available_mobile_proxy`. последняя единица показывается, если её можно
+заказать с действующими минимумом и шагом. чтение каталога не резервирует ресурс.
+для внешних тарифов сохранён исторический фильтр `num &gt; 1`.
+ каталог и наличие"><p class="route"><span class="method get">GET</span> <code>/ru/api/all_available_mobile_proxy</code></p><h3>Наличие по всем типам сразу</h3><div class="description">⚠️ Исторический контракт — ответ БЕЗ обёртки <code>code</code>: сразу JSON-массив.
+Собственные индивидуальные, элитные и общие прокси пересчитываются тем же правилом,
+что и <code>available_mobile_proxy</code>. Последняя единица показывается, если её можно
+заказать с действующими минимумом и шагом. Чтение каталога не резервирует ресурс.
+Для внешних тарифов сохранён исторический фильтр <code>num &gt; 1</code>.
+</div><div class="table-wrap" tabindex="0" role="region" aria-label="Параметры запроса"><table><caption>Параметры запроса</caption><thead><tr><th scope="col">Параметр</th><th scope="col">Тип</th><th scope="col">Обязателен</th><th scope="col">Описание</th></tr></thead><tbody><tr><th scope="row"><code>api_key</code></th><td>string</td><td>Да</td><td>Ключ из личного кабинета.</td></tr></tbody></table></div><h4>Пример cURL</h4><pre tabindex="0" role="region" aria-label="Пример cURL /all_available_mobile_proxy"><code>curl --get \
+  https://frigate-proxy.com/ru/api/all_available_mobile_proxy \
+  --data-urlencode &quot;api_key=$FRIGATE_API_KEY&quot;</code></pre><button type="button" class="copy" data-copy aria-label="Копировать cURL для /all_available_mobile_proxy" hidden>Копировать cURL</button><details><summary>Ответ 200 · application/json</summary><p>массив по типам</p><pre tabindex="0" role="region" aria-label="Схема ответа /all_available_mobile_proxy"><code>{
+  &quot;type&quot;: &quot;array&quot;,
+  &quot;items&quot;: {
+    &quot;type&quot;: &quot;object&quot;,
+    &quot;properties&quot;: {
+      &quot;type&quot;: {
+        &quot;type&quot;: &quot;integer&quot;
+      },
+      &quot;proxies&quot;: {
+        &quot;type&quot;: &quot;array&quot;,
+        &quot;items&quot;: {
+          &quot;type&quot;: &quot;object&quot;,
+          &quot;properties&quot;: {
+            &quot;operator&quot;: {
+              &quot;type&quot;: &quot;integer&quot;
+            },
+            &quot;city&quot;: {
+              &quot;type&quot;: &quot;integer&quot;
+            },
+            &quot;country&quot;: {
+              &quot;type&quot;: &quot;integer&quot;
+            },
+            &quot;num&quot;: {
+              &quot;type&quot;: &quot;integer&quot;
+            },
+            &quot;periods&quot;: {
+              &quot;type&quot;: &quot;array&quot;,
+              &quot;items&quot;: {
+                &quot;type&quot;: &quot;string&quot;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}</code></pre></details></article></section><section class="api-group"><h2 id="group-3">Заказ и оплата</h2><article class="endpoint" id="get-buy" data-search="/buy создать заказ на мобильные прокси (без оплаты) создаёт неоплаченный заказ. деньги не списываются и прокси не выдаются —
+далее (опционально `coupon`) и `pay`.
+в обычном режиме собственные индивидуальные, элитные и общие прокси подбираются
+по тарифу, стране, оператору, периоду и количеству без ограничения по городу.
+city необязателен для собственных прокси; переданный город не ограничивает подбор.
+один заказ может содержать прокси из нескольких городов. фактический город каждой
+позиции возвращают proxy, proxys и bot_proxy. каталог по городам остаётся снимком;
+buy не закрепляет наличие до оплаты. для внешнего поставщика city обязателен.
+внешний поставщик сохраняет прежний поток.
+ заказ и оплата"><p class="route"><span class="method get">GET</span> <code>/ru/api/buy</code></p><h3>Создать заказ на мобильные прокси (без оплаты)</h3><div class="description">Создаёт НЕоплаченный заказ. Деньги не списываются и прокси не выдаются —
+далее (опционально <code>coupon</code>) и <code>pay</code>.
+В обычном режиме собственные индивидуальные, элитные и общие прокси подбираются
+по тарифу, стране, оператору, периоду и количеству без ограничения по городу.
+city необязателен для собственных прокси; переданный город не ограничивает подбор.
+Один заказ может содержать прокси из нескольких городов. Фактический город каждой
+позиции возвращают proxy, proxys и bot_proxy. Каталог по городам остаётся снимком;
+buy не закрепляет наличие до оплаты. Для внешнего поставщика city обязателен.
+Внешний поставщик сохраняет прежний поток.
+</div><p class="notice">Этот метод изменяет данные аккаунта или заказа. Пример выполняй только после проверки параметров.</p><div class="table-wrap" tabindex="0" role="region" aria-label="Параметры запроса"><table><caption>Параметры запроса</caption><thead><tr><th scope="col">Параметр</th><th scope="col">Тип</th><th scope="col">Обязателен</th><th scope="col">Описание</th></tr></thead><tbody><tr><th scope="row"><code>api_key</code></th><td>string</td><td>Да</td><td>Ключ из личного кабинета.</td></tr><tr><th scope="row"><code>site</code></th><td>integer</td><td>Да</td><td>id типа (тарифа)</td></tr><tr><th scope="row"><code>country</code></th><td>integer</td><td>Да</td><td></td></tr><tr><th scope="row"><code>operator</code></th><td>integer</td><td>Да</td><td></td></tr><tr><th scope="row"><code>city</code></th><td>integer</td><td>Нет</td><td>необязателен и не ограничивает подбор собственных прокси; обязателен для внешнего поставщика</td></tr><tr><th scope="row"><code>qty</code></th><td>integer</td><td>Да</td><td>с учётом минимума и шага тарифа</td></tr><tr><th scope="row"><code>period</code></th><td>integer</td><td>Да</td><td>id периода</td></tr></tbody></table></div><h4>Пример cURL</h4><pre tabindex="0" role="region" aria-label="Пример cURL /buy"><code>curl --get \
+  https://frigate-proxy.com/ru/api/buy \
+  --data-urlencode &quot;api_key=$FRIGATE_API_KEY&quot; \
+  --data-urlencode site=1 \
+  --data-urlencode country=1 \
+  --data-urlencode operator=1 \
+  --data-urlencode qty=1 \
+  --data-urlencode period=1</code></pre><button type="button" class="copy" data-copy aria-label="Копировать cURL для /buy" hidden>Копировать cURL</button><details><summary>Ответ 200 · application/json</summary><p>OK / ошибка</p><pre tabindex="0" role="region" aria-label="Схема ответа /buy"><code>{
+  &quot;oneOf&quot;: [
+    {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;code&quot;: {
+          &quot;type&quot;: &quot;integer&quot;,
+          &quot;enum&quot;: [
+            0
+          ]
+        },
+        &quot;order_id&quot;: {
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;cost_total&quot;: {
+          &quot;type&quot;: &quot;number&quot;
+        }
+      }
+    },
+    {
+      &quot;$ref&quot;: &quot;#/components/schemas/Error&quot;
+    }
+  ]
+}</code></pre></details></article><article class="endpoint" id="get-basket" data-search="/basket забронировать прокси на 30 минут (корзина) бронь локации на 30 минут перед оплатой: создаёт корзинный заказ и
+резервирует модемы. ⚠️ `cost_total` в ответе исторически всегда `0`.
+дальнейшая оплата брони — через `prolong` + `pay`.
+ заказ и оплата"><p class="route"><span class="method get">GET</span> <code>/ru/api/basket</code></p><h3>Забронировать прокси на 30 минут (корзина)</h3><div class="description">Бронь локации на 30 минут перед оплатой: создаёт корзинный заказ и
+резервирует модемы. ⚠️ <code>cost_total</code> в ответе исторически всегда <code>0</code>.
+Дальнейшая оплата брони — через <code>prolong</code> + <code>pay</code>.
+</div><p class="notice">Этот метод изменяет данные аккаунта или заказа. Пример выполняй только после проверки параметров.</p><div class="table-wrap" tabindex="0" role="region" aria-label="Параметры запроса"><table><caption>Параметры запроса</caption><thead><tr><th scope="col">Параметр</th><th scope="col">Тип</th><th scope="col">Обязателен</th><th scope="col">Описание</th></tr></thead><tbody><tr><th scope="row"><code>api_key</code></th><td>string</td><td>Да</td><td>Ключ из личного кабинета.</td></tr><tr><th scope="row"><code>site</code></th><td>integer</td><td>Да</td><td></td></tr><tr><th scope="row"><code>country</code></th><td>integer</td><td>Да</td><td></td></tr><tr><th scope="row"><code>operator</code></th><td>integer</td><td>Да</td><td></td></tr><tr><th scope="row"><code>city</code></th><td>integer</td><td>Да</td><td></td></tr><tr><th scope="row"><code>qty</code></th><td>integer</td><td>Да</td><td></td></tr></tbody></table></div><h4>Пример cURL</h4><pre tabindex="0" role="region" aria-label="Пример cURL /basket"><code>curl --get \
+  https://frigate-proxy.com/ru/api/basket \
+  --data-urlencode &quot;api_key=$FRIGATE_API_KEY&quot; \
+  --data-urlencode site=1 \
+  --data-urlencode country=1 \
+  --data-urlencode operator=1 \
+  --data-urlencode city=1 \
+  --data-urlencode qty=1</code></pre><button type="button" class="copy" data-copy aria-label="Копировать cURL для /basket" hidden>Копировать cURL</button><details><summary>Ответ 200 · application/json</summary><p>OK / ошибка</p><pre tabindex="0" role="region" aria-label="Схема ответа /basket"><code>{
+  &quot;anyOf&quot;: [
+    {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;code&quot;: {
+          &quot;type&quot;: &quot;integer&quot;,
+          &quot;enum&quot;: [
+            0
+          ]
+        },
+        &quot;order_id&quot;: {
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;cost_total&quot;: {
+          &quot;type&quot;: &quot;integer&quot;,
+          &quot;enum&quot;: [
+            0
+          ],
+          &quot;description&quot;: &quot;всегда 0 (историческое поведение)&quot;
+        }
+      }
+    },
+    {
+      &quot;$ref&quot;: &quot;#/components/schemas/Error&quot;
+    }
+  ]
+}</code></pre></details></article><article class="endpoint" id="get-basketlist" data-search="/basketlist живые корзинные брони ⚠️ ответ ключуется по order_id: у заказа с несколькими позициями видна одна (историческое поведение). заказ и оплата"><p class="route"><span class="method get">GET</span> <code>/ru/api/basketlist</code></p><h3>Живые корзинные брони</h3><div class="description">⚠️ Ответ ключуется по order_id: у заказа с несколькими позициями видна одна (историческое поведение).</div><div class="table-wrap" tabindex="0" role="region" aria-label="Параметры запроса"><table><caption>Параметры запроса</caption><thead><tr><th scope="col">Параметр</th><th scope="col">Тип</th><th scope="col">Обязателен</th><th scope="col">Описание</th></tr></thead><tbody><tr><th scope="row"><code>api_key</code></th><td>string</td><td>Да</td><td>Ключ из личного кабинета.</td></tr></tbody></table></div><h4>Пример cURL</h4><pre tabindex="0" role="region" aria-label="Пример cURL /basketlist"><code>curl --get \
+  https://frigate-proxy.com/ru/api/basketlist \
+  --data-urlencode &quot;api_key=$FRIGATE_API_KEY&quot;</code></pre><button type="button" class="copy" data-copy aria-label="Копировать cURL для /basketlist" hidden>Копировать cURL</button><details><summary>Ответ 200 · application/json</summary><p>OK / ошибка</p><pre tabindex="0" role="region" aria-label="Схема ответа /basketlist"><code>{
+  &quot;oneOf&quot;: [
+    {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;code&quot;: {
+          &quot;type&quot;: &quot;integer&quot;,
+          &quot;enum&quot;: [
+            0
+          ]
+        },
+        &quot;proxies&quot;: {
+          &quot;type&quot;: &quot;object&quot;,
+          &quot;additionalProperties&quot;: {
+            &quot;type&quot;: &quot;object&quot;,
+            &quot;properties&quot;: {
+              &quot;id&quot;: {
+                &quot;type&quot;: &quot;integer&quot;,
+                &quot;description&quot;: &quot;id позиции&quot;
+              }
+            }
+          },
+          &quot;description&quot;: &quot;ключ — order_id&quot;
+        }
+      }
+    },
+    {
+      &quot;$ref&quot;: &quot;#/components/schemas/Error&quot;
+    }
+  ]
+}</code></pre></details></article><article class="endpoint" id="get-coupon" data-search="/coupon применить купон к заказу пересчитывает сумму заказа с купоном (или реферальным кодом).
+⚠️ одноразовый купон удаляется сразу при применении, до оплаты.
+ заказ и оплата"><p class="route"><span class="method get">GET</span> <code>/ru/api/coupon</code></p><h3>Применить купон к заказу</h3><div class="description">Пересчитывает сумму заказа с купоном (или реферальным кодом).
+⚠️ Одноразовый купон удаляется сразу при применении, до оплаты.
+</div><p class="notice">Этот метод изменяет данные аккаунта или заказа. Пример выполняй только после проверки параметров.</p><div class="table-wrap" tabindex="0" role="region" aria-label="Параметры запроса"><table><caption>Параметры запроса</caption><thead><tr><th scope="col">Параметр</th><th scope="col">Тип</th><th scope="col">Обязателен</th><th scope="col">Описание</th></tr></thead><tbody><tr><th scope="row"><code>api_key</code></th><td>string</td><td>Да</td><td>Ключ из личного кабинета.</td></tr><tr><th scope="row"><code>order_id</code></th><td>integer</td><td>Да</td><td>свой заказ</td></tr><tr><th scope="row"><code>coupon</code></th><td>string</td><td>Нет</td><td></td></tr></tbody></table></div><h4>Пример cURL</h4><pre tabindex="0" role="region" aria-label="Пример cURL /coupon"><code>curl --get \
+  https://frigate-proxy.com/ru/api/coupon \
+  --data-urlencode &quot;api_key=$FRIGATE_API_KEY&quot; \
+  --data-urlencode order_id=1</code></pre><button type="button" class="copy" data-copy aria-label="Копировать cURL для /coupon" hidden>Копировать cURL</button><details><summary>Ответ 200 · application/json</summary><p>OK / ошибка</p><pre tabindex="0" role="region" aria-label="Схема ответа /coupon"><code>{
+  &quot;oneOf&quot;: [
+    {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;code&quot;: {
+          &quot;type&quot;: &quot;integer&quot;,
+          &quot;enum&quot;: [
+            0
+          ]
+        },
+        &quot;order_id&quot;: {
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;cost_total&quot;: {
+          &quot;type&quot;: &quot;number&quot;,
+          &quot;description&quot;: &quot;итоговая сумма&quot;
+        }
+      }
+    },
+    {
+      &quot;$ref&quot;: &quot;#/components/schemas/Error&quot;
+    }
+  ]
+}</code></pre></details></article><article class="endpoint" id="get-pay" data-search="/pay оплатить заказ с баланса списывает сумму заказа с баланса аккаунта и выдаёт прокси. если выдать
+нечего (локация закончилась) — деньги автоматически возвращаются на
+баланс с соответствующим сообщением.
+в обычном режиме собственные прокси повторно подбираются по тарифу, стране и оператору
+без ограничения по городу. выделение полного количества и списание выполняются в одной
+короткой транзакции: нехватка ресурсов или портов не изменяет баланс и не оставляет
+частичного заказа. купоны с ограничением по городам для такого подбора не поддерживаются.
+доставка конфигураций выполняется после транзакции; рабочий доступ при последующем
+отказе оборудования этим режимом не гарантируется.
+внешние источники и продления сохраняют прежний поток; полную гарантию для них
+этот режим не предоставляет.
+ заказ и оплата"><p class="route"><span class="method get">GET</span> <code>/ru/api/pay</code></p><h3>Оплатить заказ с баланса</h3><div class="description">Списывает сумму заказа с баланса аккаунта и выдаёт прокси. Если выдать
+нечего (локация закончилась) — деньги автоматически возвращаются на
+баланс с соответствующим сообщением.
+В обычном режиме собственные прокси повторно подбираются по тарифу, стране и оператору
+без ограничения по городу. Выделение полного количества и списание выполняются в одной
+короткой транзакции: нехватка ресурсов или портов не изменяет баланс и не оставляет
+частичного заказа. Купоны с ограничением по городам для такого подбора не поддерживаются.
+Доставка конфигураций выполняется после транзакции; рабочий доступ при последующем
+отказе оборудования этим режимом не гарантируется.
+Внешние источники и продления сохраняют прежний поток; полную гарантию для них
+этот режим не предоставляет.
+</div><p class="notice">Этот метод изменяет данные аккаунта или заказа. Пример выполняй только после проверки параметров.</p><div class="table-wrap" tabindex="0" role="region" aria-label="Параметры запроса"><table><caption>Параметры запроса</caption><thead><tr><th scope="col">Параметр</th><th scope="col">Тип</th><th scope="col">Обязателен</th><th scope="col">Описание</th></tr></thead><tbody><tr><th scope="row"><code>api_key</code></th><td>string</td><td>Да</td><td>Ключ из личного кабинета.</td></tr><tr><th scope="row"><code>order_id</code></th><td>integer</td><td>Да</td><td></td></tr><tr><th scope="row"><code>coupon</code></th><td>string</td><td>Нет</td><td></td></tr></tbody></table></div><h4>Пример cURL</h4><pre tabindex="0" role="region" aria-label="Пример cURL /pay"><code>curl --get \
+  https://frigate-proxy.com/ru/api/pay \
+  --data-urlencode &quot;api_key=$FRIGATE_API_KEY&quot; \
+  --data-urlencode order_id=1</code></pre><button type="button" class="copy" data-copy aria-label="Копировать cURL для /pay" hidden>Копировать cURL</button><details><summary>Ответ 200 · application/json</summary><p>OK / ошибка</p><pre tabindex="0" role="region" aria-label="Схема ответа /pay"><code>{
+  &quot;anyOf&quot;: [
+    {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;code&quot;: {
+          &quot;type&quot;: &quot;integer&quot;,
+          &quot;enum&quot;: [
+            0
+          ]
+        },
+        &quot;msg&quot;: {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;example&quot;: &quot;Заказ успешно оплачен.&quot;
+        }
+      }
+    },
+    {
+      &quot;$ref&quot;: &quot;#/components/schemas/Error&quot;
+    }
+  ]
+}</code></pre></details></article><article class="endpoint" id="get-prolong" data-search="/prolong создать заказ-продление (без оплаты) создаёт неоплаченный заказ на продление позиций; далее — `pay`.
+один чужой или неактивный id в списке отклоняет весь запрос.
+⚠️ ключ суммы в ответе исторически называется `cost_tital` (опечатка —
+действующий контракт).
+ заказ и оплата"><p class="route"><span class="method get">GET</span> <code>/ru/api/prolong</code></p><h3>Создать заказ-продление (без оплаты)</h3><div class="description">Создаёт неоплаченный заказ на продление позиций; далее — <code>pay</code>.
+Один чужой или неактивный id в списке отклоняет весь запрос.
+⚠️ Ключ суммы в ответе исторически называется <code>cost_tital</code> (опечатка —
+действующий контракт).
+</div><p class="notice">Этот метод изменяет данные аккаунта или заказа. Пример выполняй только после проверки параметров.</p><div class="table-wrap" tabindex="0" role="region" aria-label="Параметры запроса"><table><caption>Параметры запроса</caption><thead><tr><th scope="col">Параметр</th><th scope="col">Тип</th><th scope="col">Обязателен</th><th scope="col">Описание</th></tr></thead><tbody><tr><th scope="row"><code>api_key</code></th><td>string</td><td>Да</td><td>Ключ из личного кабинета.</td></tr><tr><th scope="row"><code>ids[]</code></th><td>array[integer]</td><td>Да</td><td>id позиций для продления</td></tr><tr><th scope="row"><code>period</code></th><td>integer</td><td>Да</td><td>только 5 (1 день), 8 (7 дней), 4 (30 дней) Допустимые значения: 5, 8, 4.</td></tr></tbody></table></div><h4>Пример cURL</h4><pre tabindex="0" role="region" aria-label="Пример cURL /prolong"><code>curl --get \
+  https://frigate-proxy.com/ru/api/prolong \
+  --data-urlencode &quot;api_key=$FRIGATE_API_KEY&quot; \
+  --data-urlencode &#x27;ids[]=1001&#x27; \
+  --data-urlencode period=5</code></pre><button type="button" class="copy" data-copy aria-label="Копировать cURL для /prolong" hidden>Копировать cURL</button><details><summary>Ответ 200 · application/json</summary><p>OK / ошибка</p><pre tabindex="0" role="region" aria-label="Схема ответа /prolong"><code>{
+  &quot;oneOf&quot;: [
+    {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;code&quot;: {
+          &quot;type&quot;: &quot;integer&quot;,
+          &quot;enum&quot;: [
+            0
+          ]
+        },
+        &quot;order_id&quot;: {
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;cost_tital&quot;: {
+          &quot;type&quot;: &quot;number&quot;,
+          &quot;description&quot;: &quot;сумма заказа (историческое имя ключа)&quot;
+        }
+      }
+    },
+    {
+      &quot;$ref&quot;: &quot;#/components/schemas/Error&quot;
+    }
+  ]
+}</code></pre></details></article><article class="endpoint" id="get-delete" data-search="/delete возврат свежего заказа полный возврат оплаченного заказа на баланс с удалением выданных
+прокси. работает только пока заказу меньше 5 часов, он не корзинный и
+его позиции не продлевались.
+ заказ и оплата"><p class="route"><span class="method get">GET</span> <code>/ru/api/delete</code></p><h3>Возврат свежего заказа</h3><div class="description">Полный возврат оплаченного заказа на баланс с удалением выданных
+прокси. Работает только пока заказу меньше 5 часов, он не корзинный и
+его позиции не продлевались.
+</div><p class="notice">Этот метод изменяет данные аккаунта или заказа. Пример выполняй только после проверки параметров.</p><div class="table-wrap" tabindex="0" role="region" aria-label="Параметры запроса"><table><caption>Параметры запроса</caption><thead><tr><th scope="col">Параметр</th><th scope="col">Тип</th><th scope="col">Обязателен</th><th scope="col">Описание</th></tr></thead><tbody><tr><th scope="row"><code>api_key</code></th><td>string</td><td>Да</td><td>Ключ из личного кабинета.</td></tr><tr><th scope="row"><code>order_id</code></th><td>integer</td><td>Да</td><td></td></tr></tbody></table></div><h4>Пример cURL</h4><pre tabindex="0" role="region" aria-label="Пример cURL /delete"><code>curl --get \
+  https://frigate-proxy.com/ru/api/delete \
+  --data-urlencode &quot;api_key=$FRIGATE_API_KEY&quot; \
+  --data-urlencode order_id=1</code></pre><button type="button" class="copy" data-copy aria-label="Копировать cURL для /delete" hidden>Копировать cURL</button><details><summary>Ответ 200 · application/json</summary><p>OK / ошибка</p><pre tabindex="0" role="region" aria-label="Схема ответа /delete"><code>{
+  &quot;oneOf&quot;: [
+    {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;code&quot;: {
+          &quot;type&quot;: &quot;integer&quot;,
+          &quot;enum&quot;: [
+            0
+          ]
+        },
+        &quot;order_id&quot;: {
+          &quot;type&quot;: &quot;integer&quot;
+        }
+      }
+    },
+    {
+      &quot;$ref&quot;: &quot;#/components/schemas/Error&quot;
+    }
+  ]
+}</code></pre></details></article><article class="endpoint" id="get-deposits" data-search="/deposits создать заявку на пополнение баланса готовит платёж во внешней платёжной системе; ответ содержит url редиректа или html-форму. заказ и оплата"><p class="route"><span class="method get">GET</span> <code>/ru/api/deposits</code></p><h3>Создать заявку на пополнение баланса</h3><div class="description">Готовит платёж во внешней платёжной системе; ответ содержит URL редиректа или HTML-форму.</div><p class="notice">Этот метод изменяет данные аккаунта или заказа. Пример выполняй только после проверки параметров.</p><div class="table-wrap" tabindex="0" role="region" aria-label="Параметры запроса"><table><caption>Параметры запроса</caption><thead><tr><th scope="col">Параметр</th><th scope="col">Тип</th><th scope="col">Обязателен</th><th scope="col">Описание</th></tr></thead><tbody><tr><th scope="row"><code>api_key</code></th><td>string</td><td>Да</td><td>Ключ из личного кабинета.</td></tr><tr><th scope="row"><code>deposit_amount</code></th><td>integer</td><td>Да</td><td></td></tr><tr><th scope="row"><code>payment_system</code></th><td>integer</td><td>Нет</td><td>ID доступного способа оплаты. Актуальный ID уточни в поддержке. Исторический способ по умолчанию может быть недоступен: в этом случае API вернёт payment system not found. По умолчанию: 31.</td></tr></tbody></table></div><h4>Пример cURL</h4><pre tabindex="0" role="region" aria-label="Пример cURL /deposits"><code>curl --get \
+  https://frigate-proxy.com/ru/api/deposits \
+  --data-urlencode &quot;api_key=$FRIGATE_API_KEY&quot; \
+  --data-urlencode deposit_amount=1</code></pre><button type="button" class="copy" data-copy aria-label="Копировать cURL для /deposits" hidden>Копировать cURL</button><details><summary>Ответ 200 · application/json</summary><p>OK / ошибка</p><pre tabindex="0" role="region" aria-label="Схема ответа /deposits"><code>{
+  &quot;oneOf&quot;: [
+    {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;code&quot;: {
+          &quot;type&quot;: &quot;integer&quot;,
+          &quot;enum&quot;: [
+            0
+          ]
+        },
+        &quot;deposit_id&quot;: {
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;is_html&quot;: {
+          &quot;type&quot;: &quot;integer&quot;,
+          &quot;enum&quot;: [
+            0,
+            1
+          ],
+          &quot;description&quot;: &quot;1 — result содержит HTML-форму, 0 — URL&quot;
+        },
+        &quot;result&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        }
+      }
+    },
+    {
+      &quot;$ref&quot;: &quot;#/components/schemas/Error&quot;
+    }
+  ]
+}</code></pre></details></article><article class="endpoint" id="get-deposit_status" data-search="/deposit_status статусы пополнений за 4 часа ⚠️ ключ суммы исторически называется `count`. заказ и оплата"><p class="route"><span class="method get">GET</span> <code>/ru/api/deposit_status</code></p><h3>Статусы пополнений за 4 часа</h3><div class="description">⚠️ Ключ суммы исторически называется <code>count</code>.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Параметры запроса"><table><caption>Параметры запроса</caption><thead><tr><th scope="col">Параметр</th><th scope="col">Тип</th><th scope="col">Обязателен</th><th scope="col">Описание</th></tr></thead><tbody><tr><th scope="row"><code>api_key</code></th><td>string</td><td>Да</td><td>Ключ из личного кабинета.</td></tr></tbody></table></div><h4>Пример cURL</h4><pre tabindex="0" role="region" aria-label="Пример cURL /deposit_status"><code>curl --get \
+  https://frigate-proxy.com/ru/api/deposit_status \
+  --data-urlencode &quot;api_key=$FRIGATE_API_KEY&quot;</code></pre><button type="button" class="copy" data-copy aria-label="Копировать cURL для /deposit_status" hidden>Копировать cURL</button><details><summary>Ответ 200 · application/json</summary><p>OK</p><pre tabindex="0" role="region" aria-label="Схема ответа /deposit_status"><code>{
+  &quot;oneOf&quot;: [
+    {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;code&quot;: {
+          &quot;type&quot;: &quot;integer&quot;,
+          &quot;enum&quot;: [
+            0
+          ]
+        },
+        &quot;deposit&quot;: {
+          &quot;type&quot;: &quot;array&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;object&quot;,
+            &quot;properties&quot;: {
+              &quot;id&quot;: {
+                &quot;type&quot;: &quot;integer&quot;
+              },
+              &quot;paid&quot;: {
+                &quot;type&quot;: &quot;boolean&quot;
+              },
+              &quot;count&quot;: {
+                &quot;type&quot;: &quot;number&quot;,
+                &quot;description&quot;: &quot;сумма (историческое имя ключа)&quot;
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      &quot;$ref&quot;: &quot;#/components/schemas/Error&quot;
+    }
+  ]
+}</code></pre></details></article><article class="endpoint" id="get-orders_status" data-search="/orders_status статусы заказов и пополнений за 4 часа ⚠️ исторические особенности: `paid` у заказов — число 0/1 (не boolean);
+`proxy_id` из-за старого бага всегда пустой массив — id позиций берите
+из `order_deposit_info` или `order`; заказы без выданных позиций не видны.
+более полная сводка — `order_deposit_info`.
+ заказ и оплата"><p class="route"><span class="method get">GET</span> <code>/ru/api/orders_status</code></p><h3>Статусы заказов и пополнений за 4 часа</h3><div class="description">⚠️ Исторические особенности: <code>paid</code> у заказов — число 0/1 (не boolean);
+<code>proxy_id</code> из-за старого бага ВСЕГДА пустой массив — id позиций берите
+из <code>order_deposit_info</code> или <code>order</code>; заказы без выданных позиций не видны.
+Более полная сводка — <code>order_deposit_info</code>.
+</div><div class="table-wrap" tabindex="0" role="region" aria-label="Параметры запроса"><table><caption>Параметры запроса</caption><thead><tr><th scope="col">Параметр</th><th scope="col">Тип</th><th scope="col">Обязателен</th><th scope="col">Описание</th></tr></thead><tbody><tr><th scope="row"><code>api_key</code></th><td>string</td><td>Да</td><td>Ключ из личного кабинета.</td></tr></tbody></table></div><h4>Пример cURL</h4><pre tabindex="0" role="region" aria-label="Пример cURL /orders_status"><code>curl --get \
+  https://frigate-proxy.com/ru/api/orders_status \
+  --data-urlencode &quot;api_key=$FRIGATE_API_KEY&quot;</code></pre><button type="button" class="copy" data-copy aria-label="Копировать cURL для /orders_status" hidden>Копировать cURL</button><details><summary>Ответ 200 · application/json</summary><p>OK</p><pre tabindex="0" role="region" aria-label="Схема ответа /orders_status"><code>{
+  &quot;oneOf&quot;: [
+    {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;code&quot;: {
+          &quot;type&quot;: &quot;integer&quot;,
+          &quot;enum&quot;: [
+            0
+          ]
+        },
+        &quot;orders&quot;: {
+          &quot;type&quot;: &quot;array&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;object&quot;,
+            &quot;properties&quot;: {
+              &quot;id&quot;: {
+                &quot;type&quot;: &quot;integer&quot;
+              },
+              &quot;paid&quot;: {
+                &quot;type&quot;: &quot;integer&quot;,
+                &quot;enum&quot;: [
+                  0,
+                  1
+                ]
+              },
+              &quot;proxy_id&quot;: {
+                &quot;type&quot;: &quot;array&quot;,
+                &quot;items&quot;: {
+                  &quot;type&quot;: &quot;integer&quot;
+                },
+                &quot;description&quot;: &quot;всегда пустой (исторический баг)&quot;
+              }
+            }
+          }
+        },
+        &quot;deposits&quot;: {
+          &quot;type&quot;: &quot;array&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;object&quot;,
+            &quot;properties&quot;: {
+              &quot;id&quot;: {
+                &quot;type&quot;: &quot;integer&quot;
+              },
+              &quot;paid&quot;: {
+                &quot;type&quot;: &quot;boolean&quot;
+              },
+              &quot;amount&quot;: {
+                &quot;type&quot;: &quot;number&quot;
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      &quot;$ref&quot;: &quot;#/components/schemas/Error&quot;
+    }
+  ]
+}</code></pre></details></article><article class="endpoint" id="get-order_deposit_info" data-search="/order_deposit_info сводка за 4 часа — заказы, пополнения, продления  заказ и оплата"><p class="route"><span class="method get">GET</span> <code>/ru/api/order_deposit_info</code></p><h3>Сводка за 4 часа — заказы, пополнения, продления</h3><div class="description"></div><div class="table-wrap" tabindex="0" role="region" aria-label="Параметры запроса"><table><caption>Параметры запроса</caption><thead><tr><th scope="col">Параметр</th><th scope="col">Тип</th><th scope="col">Обязателен</th><th scope="col">Описание</th></tr></thead><tbody><tr><th scope="row"><code>api_key</code></th><td>string</td><td>Да</td><td>Ключ из личного кабинета.</td></tr></tbody></table></div><h4>Пример cURL</h4><pre tabindex="0" role="region" aria-label="Пример cURL /order_deposit_info"><code>curl --get \
+  https://frigate-proxy.com/ru/api/order_deposit_info \
+  --data-urlencode &quot;api_key=$FRIGATE_API_KEY&quot;</code></pre><button type="button" class="copy" data-copy aria-label="Копировать cURL для /order_deposit_info" hidden>Копировать cURL</button><details><summary>Ответ 200 · application/json</summary><p>OK</p><pre tabindex="0" role="region" aria-label="Схема ответа /order_deposit_info"><code>{
+  &quot;oneOf&quot;: [
+    {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;code&quot;: {
+          &quot;type&quot;: &quot;integer&quot;,
+          &quot;enum&quot;: [
+            0
+          ]
+        },
+        &quot;orders&quot;: {
+          &quot;type&quot;: &quot;array&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;object&quot;,
+            &quot;properties&quot;: {
+              &quot;id&quot;: {
+                &quot;type&quot;: &quot;integer&quot;
+              },
+              &quot;paid&quot;: {
+                &quot;type&quot;: &quot;boolean&quot;
+              },
+              &quot;proxy_id&quot;: {
+                &quot;type&quot;: &quot;array&quot;,
+                &quot;items&quot;: {
+                  &quot;type&quot;: &quot;integer&quot;
+                }
+              }
+            }
+          }
+        },
+        &quot;deposits&quot;: {
+          &quot;type&quot;: &quot;array&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;object&quot;,
+            &quot;properties&quot;: {
+              &quot;id&quot;: {
+                &quot;type&quot;: &quot;integer&quot;
+              },
+              &quot;paid&quot;: {
+                &quot;type&quot;: &quot;boolean&quot;
+              },
+              &quot;amount&quot;: {
+                &quot;type&quot;: &quot;number&quot;
+              }
+            }
+          }
+        },
+        &quot;prolong_orders&quot;: {
+          &quot;type&quot;: &quot;array&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;object&quot;,
+            &quot;properties&quot;: {
+              &quot;id&quot;: {
+                &quot;type&quot;: &quot;integer&quot;
+              },
+              &quot;paid&quot;: {
+                &quot;type&quot;: &quot;boolean&quot;
+              },
+              &quot;proxy_id&quot;: {
+                &quot;type&quot;: &quot;array&quot;,
+                &quot;items&quot;: {
+                  &quot;type&quot;: &quot;integer&quot;
+                },
+                &quot;description&quot;: &quot;продлённые позиции&quot;
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      &quot;$ref&quot;: &quot;#/components/schemas/Error&quot;
+    }
+  ]
+}</code></pre></details></article></section><section class="api-group"><h2 id="group-4">Прокси</h2><article class="endpoint" id="get-order" data-search="/order живые прокси заказа  прокси"><p class="route"><span class="method get">GET</span> <code>/ru/api/order</code></p><h3>Живые прокси заказа</h3><div class="description"></div><div class="table-wrap" tabindex="0" role="region" aria-label="Параметры запроса"><table><caption>Параметры запроса</caption><thead><tr><th scope="col">Параметр</th><th scope="col">Тип</th><th scope="col">Обязателен</th><th scope="col">Описание</th></tr></thead><tbody><tr><th scope="row"><code>api_key</code></th><td>string</td><td>Да</td><td>Ключ из личного кабинета.</td></tr><tr><th scope="row"><code>id</code></th><td>integer</td><td>Да</td><td>id заказа</td></tr></tbody></table></div><h4>Пример cURL</h4><pre tabindex="0" role="region" aria-label="Пример cURL /order"><code>curl --get \
+  https://frigate-proxy.com/ru/api/order \
+  --data-urlencode &quot;api_key=$FRIGATE_API_KEY&quot; \
+  --data-urlencode id=1</code></pre><button type="button" class="copy" data-copy aria-label="Копировать cURL для /order" hidden>Копировать cURL</button><details><summary>Ответ 200 · application/json</summary><p>OK / ошибка</p><pre tabindex="0" role="region" aria-label="Схема ответа /order"><code>{
+  &quot;oneOf&quot;: [
+    {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;code&quot;: {
+          &quot;type&quot;: &quot;integer&quot;,
+          &quot;enum&quot;: [
+            0
+          ]
+        },
+        &quot;order_id&quot;: {
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;proxies&quot;: {
+          &quot;type&quot;: &quot;array&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;object&quot;,
+            &quot;properties&quot;: {
+              &quot;id&quot;: {
+                &quot;type&quot;: &quot;integer&quot;
+              },
+              &quot;valid_till&quot;: {
+                &quot;type&quot;: &quot;string&quot;,
+                &quot;example&quot;: &quot;2026-09-28 12:00:00&quot;
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      &quot;$ref&quot;: &quot;#/components/schemas/Error&quot;
+    }
+  ]
+}</code></pre></details></article><article class="endpoint" id="get-proxy" data-search="/proxy параметры подключения по id позиций возвращает данные подключения (включая истёкшие позиции). формы двух
+видов — мобильная (значения строками) и статическая.
+ прокси"><p class="route"><span class="method get">GET</span> <code>/ru/api/proxy</code></p><h3>Параметры подключения по id позиций</h3><div class="description">Возвращает данные подключения (включая истёкшие позиции). Формы двух
+видов — мобильная (значения строками) и статическая.
+</div><div class="table-wrap" tabindex="0" role="region" aria-label="Параметры запроса"><table><caption>Параметры запроса</caption><thead><tr><th scope="col">Параметр</th><th scope="col">Тип</th><th scope="col">Обязателен</th><th scope="col">Описание</th></tr></thead><tbody><tr><th scope="row"><code>api_key</code></th><td>string</td><td>Да</td><td>Ключ из личного кабинета.</td></tr><tr><th scope="row"><code>ids[]</code></th><td>array[integer]</td><td>Да</td><td></td></tr></tbody></table></div><h4>Пример cURL</h4><pre tabindex="0" role="region" aria-label="Пример cURL /proxy"><code>curl --get \
+  https://frigate-proxy.com/ru/api/proxy \
+  --data-urlencode &quot;api_key=$FRIGATE_API_KEY&quot; \
+  --data-urlencode &#x27;ids[]=1001&#x27;</code></pre><button type="button" class="copy" data-copy aria-label="Копировать cURL для /proxy" hidden>Копировать cURL</button><details><summary>Ответ 200 · application/json</summary><p>OK / ошибка</p><pre tabindex="0" role="region" aria-label="Схема ответа /proxy"><code>{
+  &quot;oneOf&quot;: [
+    {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;code&quot;: {
+          &quot;type&quot;: &quot;integer&quot;,
+          &quot;enum&quot;: [
+            0
+          ]
+        },
+        &quot;proxies&quot;: {
+          &quot;type&quot;: &quot;array&quot;,
+          &quot;items&quot;: {
+            &quot;oneOf&quot;: [
+              {
+                &quot;$ref&quot;: &quot;#/components/schemas/ProxyMobile&quot;
+              },
+              {
+                &quot;$ref&quot;: &quot;#/components/schemas/ProxyStatic&quot;
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      &quot;$ref&quot;: &quot;#/components/schemas/Error&quot;
+    }
+  ]
+}</code></pre></details></article><article class="endpoint" id="get-proxys" data-search="/proxys все активные прокси аккаунта ⚠️ в немобильной форме ключ `server_ip` исторически содержит ip самой
+позиции, а не сервера.
+ прокси"><p class="route"><span class="method get">GET</span> <code>/ru/api/proxys</code></p><h3>Все активные прокси аккаунта</h3><div class="description">⚠️ В немобильной форме ключ <code>server_ip</code> исторически содержит IP самой
+позиции, а не сервера.
+</div><div class="table-wrap" tabindex="0" role="region" aria-label="Параметры запроса"><table><caption>Параметры запроса</caption><thead><tr><th scope="col">Параметр</th><th scope="col">Тип</th><th scope="col">Обязателен</th><th scope="col">Описание</th></tr></thead><tbody><tr><th scope="row"><code>api_key</code></th><td>string</td><td>Да</td><td>Ключ из личного кабинета.</td></tr></tbody></table></div><h4>Пример cURL</h4><pre tabindex="0" role="region" aria-label="Пример cURL /proxys"><code>curl --get \
+  https://frigate-proxy.com/ru/api/proxys \
+  --data-urlencode &quot;api_key=$FRIGATE_API_KEY&quot;</code></pre><button type="button" class="copy" data-copy aria-label="Копировать cURL для /proxys" hidden>Копировать cURL</button><details><summary>Ответ 200 · application/json</summary><p>OK</p><pre tabindex="0" role="region" aria-label="Схема ответа /proxys"><code>{
+  &quot;oneOf&quot;: [
+    {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;code&quot;: {
+          &quot;type&quot;: &quot;integer&quot;,
+          &quot;enum&quot;: [
+            0
+          ]
+        },
+        &quot;proxies&quot;: {
+          &quot;type&quot;: &quot;array&quot;,
+          &quot;items&quot;: {
+            &quot;$ref&quot;: &quot;#/components/schemas/ProxysItem&quot;
+          }
+        }
+      }
+    },
+    {
+      &quot;$ref&quot;: &quot;#/components/schemas/Error&quot;
+    }
+  ]
+}</code></pre></details></article><article class="endpoint" id="get-orders_items" data-search="/orders_items сменить логин и пароль прокси ⚠️ метод с собственным форматом ответа (`status`/`result`, а не
+`code`) и собственным чтением `api_key`. возможен частичный успех:
+свои позиции меняются, чужие/битые получают сообщение в своём элементе
+`result`. новая пара логин/пароль генерируется сервером.
+ прокси"><p class="route"><span class="method get">GET</span> <code>/ru/api/orders_items</code></p><h3>Сменить логин и пароль прокси</h3><div class="description">⚠️ Метод с СОБСТВЕННЫМ форматом ответа (<code>status</code>/<code>result</code>, а не
+<code>code</code>) и собственным чтением <code>api_key</code>. Возможен частичный успех:
+свои позиции меняются, чужие/битые получают сообщение в своём элементе
+<code>result</code>. Новая пара логин/пароль генерируется сервером.
+</div><p class="notice">Этот метод изменяет данные аккаунта или заказа. Пример выполняй только после проверки параметров.</p><div class="table-wrap" tabindex="0" role="region" aria-label="Параметры запроса"><table><caption>Параметры запроса</caption><thead><tr><th scope="col">Параметр</th><th scope="col">Тип</th><th scope="col">Обязателен</th><th scope="col">Описание</th></tr></thead><tbody><tr><th scope="row"><code>api_key</code></th><td>string</td><td>Да</td><td>Ключ из личного кабинета.</td></tr><tr><th scope="row"><code>act</code></th><td>string</td><td>Да</td><td> Допустимые значения: change_login_pwd.</td></tr><tr><th scope="row"><code>ids[]</code></th><td>array[integer]</td><td>Да</td><td></td></tr></tbody></table></div><h4>Пример cURL</h4><pre tabindex="0" role="region" aria-label="Пример cURL /orders_items"><code>curl --get \
+  https://frigate-proxy.com/ru/api/orders_items \
+  --data-urlencode &quot;api_key=$FRIGATE_API_KEY&quot; \
+  --data-urlencode act=change_login_pwd \
+  --data-urlencode &#x27;ids[]=1001&#x27;</code></pre><button type="button" class="copy" data-copy aria-label="Копировать cURL для /orders_items" hidden>Копировать cURL</button><details><summary>Ответ 200 · application/json</summary><p>успех/частичный успех или ошибка формата status/code</p><pre tabindex="0" role="region" aria-label="Схема ответа /orders_items"><code>{
+  &quot;oneOf&quot;: [
+    {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;status&quot;: {
+          &quot;type&quot;: &quot;integer&quot;,
+          &quot;enum&quot;: [
+            1
+          ]
+        },
+        &quot;result&quot;: {
+          &quot;type&quot;: &quot;object&quot;,
+          &quot;additionalProperties&quot;: {
+            &quot;type&quot;: &quot;object&quot;,
+            &quot;properties&quot;: {
+              &quot;message&quot;: {
+                &quot;type&quot;: &quot;string&quot;,
+                &quot;example&quot;: &quot;Successfully changed.&quot;
+              },
+              &quot;loginpwd&quot;: {
+                &quot;type&quot;: &quot;string&quot;,
+                &quot;example&quot;: &quot;user123:pass456&quot;,
+                &quot;description&quot;: &quot;пусто при отказе по этому id&quot;
+              }
+            }
+          },
+          &quot;description&quot;: &quot;ключ — id позиции&quot;
+        }
+      }
+    },
+    {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;code&quot;: {
+          &quot;type&quot;: &quot;integer&quot;,
+          &quot;description&quot;: &quot;1 — нет act, 2 — нет ids, 3 — нет api_key, 4 — нет пользователя&quot;
+        },
+        &quot;msg&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        }
+      }
+    },
+    {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;status&quot;: {
+          &quot;type&quot;: &quot;integer&quot;,
+          &quot;description&quot;: &quot;-1 — неизвестный act, -2 — исключение&quot;
+        },
+        &quot;message&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        }
+      }
+    }
+  ]
+}</code></pre></details></article><article class="endpoint" id="get-ip_auth" data-search="/ip_auth задать ip-авторизацию для позиций до 3 ipv4 через запятую; невалидные и лишние отбрасываются молча.
+пустой `ip_auth` очищает список. изменение раскатывается на
+прокси-серверы сразу.
+ прокси"><p class="route"><span class="method get">GET</span> <code>/ru/api/ip_auth</code></p><h3>Задать IP-авторизацию для позиций</h3><div class="description">До 3 IPv4 через запятую; невалидные и лишние отбрасываются молча.
+Пустой <code>ip_auth</code> очищает список. Изменение раскатывается на
+прокси-серверы сразу.
+</div><p class="notice">Этот метод изменяет данные аккаунта или заказа. Пример выполняй только после проверки параметров.</p><div class="table-wrap" tabindex="0" role="region" aria-label="Параметры запроса"><table><caption>Параметры запроса</caption><thead><tr><th scope="col">Параметр</th><th scope="col">Тип</th><th scope="col">Обязателен</th><th scope="col">Описание</th></tr></thead><tbody><tr><th scope="row"><code>api_key</code></th><td>string</td><td>Да</td><td>Ключ из личного кабинета.</td></tr><tr><th scope="row"><code>ids[]</code></th><td>array[integer]</td><td>Да</td><td>массив id позиций (ids[]=1&amp;ids[]=2); строка через запятую НЕ принимается</td></tr><tr><th scope="row"><code>ip_auth</code></th><td>string</td><td>Нет</td><td></td></tr></tbody></table></div><h4>Пример cURL</h4><pre tabindex="0" role="region" aria-label="Пример cURL /ip_auth"><code>curl --get \
+  https://frigate-proxy.com/ru/api/ip_auth \
+  --data-urlencode &quot;api_key=$FRIGATE_API_KEY&quot; \
+  --data-urlencode &#x27;ids[]=1001&#x27;</code></pre><button type="button" class="copy" data-copy aria-label="Копировать cURL для /ip_auth" hidden>Копировать cURL</button><details><summary>Ответ 200 · application/json</summary><p>OK / ошибка</p><pre tabindex="0" role="region" aria-label="Схема ответа /ip_auth"><code>{
+  &quot;oneOf&quot;: [
+    {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;code&quot;: {
+          &quot;type&quot;: &quot;integer&quot;,
+          &quot;enum&quot;: [
+            0
+          ]
+        },
+        &quot;message&quot;: {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;example&quot;: &quot;Operation is successfully done.&quot;
+        }
+      }
+    },
+    {
+      &quot;$ref&quot;: &quot;#/components/schemas/Error&quot;
+    }
+  ]
+}</code></pre></details></article><article class="endpoint" id="get-period_for_mobile_proxy" data-search="/period_for_mobile_proxy период автосмены ip (ротация) только для тарифов с ротацией. значение 1–59 минут; значения вне
+диапазона не отклоняются, а обрезаются до границ (отрицательное даёт 0 —
+выключение ротации; ⚠️ явный 0 передать нельзя — отклоняется как «не
+передан»). ⚠️ ошибка отсутствующего `period` исторически приходит без
+ключа: `{&quot;code&quot;:1,&quot;0&quot;:&quot;period  parameter is not passed&quot;}`.
+ прокси"><p class="route"><span class="method get">GET</span> <code>/ru/api/period_for_mobile_proxy</code></p><h3>Период автосмены IP (ротация)</h3><div class="description">Только для тарифов с ротацией. Значение 1–59 минут; значения вне
+диапазона не отклоняются, а обрезаются до границ (отрицательное даёт 0 —
+выключение ротации; ⚠️ явный 0 передать нельзя — отклоняется как «не
+передан»). ⚠️ Ошибка отсутствующего <code>period</code> исторически приходит без
+ключа: <code>{&quot;code&quot;:1,&quot;0&quot;:&quot;period  parameter is not passed&quot;}</code>.
+</div><p class="notice">Этот метод изменяет данные аккаунта или заказа. Пример выполняй только после проверки параметров.</p><div class="table-wrap" tabindex="0" role="region" aria-label="Параметры запроса"><table><caption>Параметры запроса</caption><thead><tr><th scope="col">Параметр</th><th scope="col">Тип</th><th scope="col">Обязателен</th><th scope="col">Описание</th></tr></thead><tbody><tr><th scope="row"><code>api_key</code></th><td>string</td><td>Да</td><td>Ключ из личного кабинета.</td></tr><tr><th scope="row"><code>proxy_id</code></th><td>integer</td><td>Да</td><td></td></tr><tr><th scope="row"><code>period</code></th><td>integer</td><td>Да</td><td>минуты</td></tr></tbody></table></div><h4>Пример cURL</h4><pre tabindex="0" role="region" aria-label="Пример cURL /period_for_mobile_proxy"><code>curl --get \
+  https://frigate-proxy.com/ru/api/period_for_mobile_proxy \
+  --data-urlencode &quot;api_key=$FRIGATE_API_KEY&quot; \
+  --data-urlencode proxy_id=1 \
+  --data-urlencode period=1</code></pre><button type="button" class="copy" data-copy aria-label="Копировать cURL для /period_for_mobile_proxy" hidden>Копировать cURL</button><details><summary>Ответ 200 · application/json</summary><p>OK / ошибка</p><pre tabindex="0" role="region" aria-label="Схема ответа /period_for_mobile_proxy"><code>{
+  &quot;oneOf&quot;: [
+    {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;code&quot;: {
+          &quot;type&quot;: &quot;integer&quot;,
+          &quot;enum&quot;: [
+            0
+          ]
+        },
+        &quot;message&quot;: {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;example&quot;: &quot;Time period is changed&quot;
+        }
+      }
+    },
+    {
+      &quot;$ref&quot;: &quot;#/components/schemas/Error&quot;
+    }
+  ]
+}</code></pre></details></article><article class="endpoint" id="get-set_fingerprint" data-search="/set_fingerprint сменить tcp-отпечаток ос мобильного прокси поддерживается не всеми серверами. синхронный вызов на коробку (до ~10 секунд). прокси"><p class="route"><span class="method get">GET</span> <code>/ru/api/set_fingerprint</code></p><h3>Сменить TCP-отпечаток ОС мобильного прокси</h3><div class="description">Поддерживается не всеми серверами. Синхронный вызов на коробку (до ~10 секунд).</div><p class="notice">Этот метод изменяет данные аккаунта или заказа. Пример выполняй только после проверки параметров.</p><div class="table-wrap" tabindex="0" role="region" aria-label="Параметры запроса"><table><caption>Параметры запроса</caption><thead><tr><th scope="col">Параметр</th><th scope="col">Тип</th><th scope="col">Обязателен</th><th scope="col">Описание</th></tr></thead><tbody><tr><th scope="row"><code>api_key</code></th><td>string</td><td>Да</td><td>Ключ из личного кабинета.</td></tr><tr><th scope="row"><code>item_id</code></th><td>integer</td><td>Да</td><td></td></tr><tr><th scope="row"><code>type</code></th><td>string</td><td>Да</td><td> Допустимые значения: android, ios, macos, windows10, windows11.</td></tr></tbody></table></div><h4>Пример cURL</h4><pre tabindex="0" role="region" aria-label="Пример cURL /set_fingerprint"><code>curl --get \
+  https://frigate-proxy.com/ru/api/set_fingerprint \
+  --data-urlencode &quot;api_key=$FRIGATE_API_KEY&quot; \
+  --data-urlencode item_id=1 \
+  --data-urlencode type=android</code></pre><button type="button" class="copy" data-copy aria-label="Копировать cURL для /set_fingerprint" hidden>Копировать cURL</button><details><summary>Ответ 200 · application/json</summary><p>OK / ошибка</p><pre tabindex="0" role="region" aria-label="Схема ответа /set_fingerprint"><code>{
+  &quot;oneOf&quot;: [
+    {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;code&quot;: {
+          &quot;type&quot;: &quot;integer&quot;,
+          &quot;enum&quot;: [
+            0
+          ]
+        },
+        &quot;item_id&quot;: {
+          &quot;type&quot;: &quot;integer&quot;,
+          &quot;description&quot;: &quot;отсутствует, если changed=false&quot;
+        },
+        &quot;type&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;changed&quot;: {
+          &quot;type&quot;: &quot;boolean&quot;,
+          &quot;description&quot;: &quot;false — отпечаток уже был таким&quot;
+        }
+      }
+    },
+    {
+      &quot;$ref&quot;: &quot;#/components/schemas/Error&quot;
+    }
+  ]
+}</code></pre></details></article></section><section class="api-group"><h2 id="group-5">Замена локации</h2><article class="endpoint" id="get-replace_options" data-search="/replace_options варианты замены локации для позиции  замена локации"><p class="route"><span class="method get">GET</span> <code>/ru/api/replace_options</code></p><h3>Варианты замены локации для позиции</h3><div class="description"></div><div class="table-wrap" tabindex="0" role="region" aria-label="Параметры запроса"><table><caption>Параметры запроса</caption><thead><tr><th scope="col">Параметр</th><th scope="col">Тип</th><th scope="col">Обязателен</th><th scope="col">Описание</th></tr></thead><tbody><tr><th scope="row"><code>api_key</code></th><td>string</td><td>Да</td><td>Ключ из личного кабинета.</td></tr><tr><th scope="row"><code>proxy_id</code></th><td>integer</td><td>Да</td><td></td></tr></tbody></table></div><h4>Пример cURL</h4><pre tabindex="0" role="region" aria-label="Пример cURL /replace_options"><code>curl --get \
+  https://frigate-proxy.com/ru/api/replace_options \
+  --data-urlencode &quot;api_key=$FRIGATE_API_KEY&quot; \
+  --data-urlencode proxy_id=1</code></pre><button type="button" class="copy" data-copy aria-label="Копировать cURL для /replace_options" hidden>Копировать cURL</button><details><summary>Ответ 200 · application/json</summary><p>OK / ошибка</p><pre tabindex="0" role="region" aria-label="Схема ответа /replace_options"><code>{
+  &quot;oneOf&quot;: [
+    {
+      &quot;$ref&quot;: &quot;#/components/schemas/ReplaceOptionsResponse&quot;
+    },
+    {
+      &quot;$ref&quot;: &quot;#/components/schemas/Error&quot;
+    }
+  ]
+}</code></pre></details></article><article class="endpoint" id="post-replace" data-search="/replace выполнить замену локации успех подтверждается состоянием позиции в базе. при
+`rollout_warning: true` замена записана, но конфиг не доехал до части
+серверов — не повторять, обратиться в поддержку. при таймауте проверить
+позицию через `proxys` прежде чем повторять. денежные варианты
+(`money_move`) требуют права `api_replace_money` у ключа и
+`confirm_money=1` в каждом запросе.
+
+⚠️ денежная (кросс-партнёрская) замена переносит позицию в новый заказ:
+прежний `order_id` для неё перестаёт действовать — обновите его у себя
+на `money.new_order_id` (методы `order`/`proxys` покажут позицию уже под
+новым заказом). хост, логин, пароль и срок действия не меняются.
+обычная замена номер заказа не меняет.
+ замена локации"><p class="route"><span class="method post">POST</span> <code>/ru/api/replace</code></p><h3>Выполнить замену локации</h3><div class="description">Успех подтверждается состоянием позиции в базе. При
+<code>rollout_warning: true</code> замена ЗАПИСАНА, но конфиг не доехал до части
+серверов — не повторять, обратиться в поддержку. При таймауте проверить
+позицию через <code>proxys</code> прежде чем повторять. Денежные варианты
+(<code>money_move</code>) требуют права <code>api_replace_money</code> у ключа и
+<code>confirm_money=1</code> в каждом запросе.
+
+⚠️ Денежная (кросс-партнёрская) замена ПЕРЕНОСИТ позицию в новый заказ:
+прежний <code>order_id</code> для неё перестаёт действовать — обновите его у себя
+на <code>money.new_order_id</code> (методы <code>order</code>/<code>proxys</code> покажут позицию уже под
+новым заказом). Хост, логин, пароль и срок действия не меняются.
+Обычная замена номер заказа не меняет.
+</div><p class="notice">Этот метод изменяет данные аккаунта или заказа. Пример выполняй только после проверки параметров.</p><div class="table-wrap" tabindex="0" role="region" aria-label="Параметры запроса"><table><caption>Параметры запроса</caption><thead><tr><th scope="col">Параметр</th><th scope="col">Тип</th><th scope="col">Обязателен</th><th scope="col">Описание</th></tr></thead><tbody><tr><th scope="row"><code>api_key</code></th><td>string</td><td>Да</td><td>Ключ из личного кабинета.</td></tr><tr><th scope="row"><code>proxy_id</code></th><td>integer</td><td>Да</td><td></td></tr><tr><th scope="row"><code>msi_id</code></th><td>integer</td><td>Нет</td><td>из варианта type=modem</td></tr><tr><th scope="row"><code>server_id</code></th><td>integer</td><td>Нет</td><td>из того же варианта</td></tr><tr><th scope="row"><code>network_id</code></th><td>string</td><td>Нет</td><td>только makeadsafe-позиции (вариант type=network)</td></tr><tr><th scope="row"><code>network_label</code></th><td>string</td><td>Нет</td><td>рекомендуется вместе с network_id</td></tr><tr><th scope="row"><code>confirm_money</code></th><td>integer</td><td>Нет</td><td>обязателен для money_move-вариантов Допустимые значения: 1.</td></tr></tbody></table></div><h4>Пример cURL</h4><pre tabindex="0" role="region" aria-label="Пример cURL /replace"><code>curl --request POST \
+  https://frigate-proxy.com/ru/api/replace \
+  --data-urlencode &quot;api_key=$FRIGATE_API_KEY&quot; \
+  --data-urlencode proxy_id=1</code></pre><button type="button" class="copy" data-copy aria-label="Копировать cURL для /replace" hidden>Копировать cURL</button><details><summary>Ответ 200 · application/json</summary><p>OK / ошибка</p><pre tabindex="0" role="region" aria-label="Схема ответа /replace"><code>{
+  &quot;oneOf&quot;: [
+    {
+      &quot;$ref&quot;: &quot;#/components/schemas/ReplaceResponse&quot;
+    },
+    {
+      &quot;$ref&quot;: &quot;#/components/schemas/Error&quot;
+    }
+  ]
+}</code></pre></details></article></section><section class="api-group"><h2 id="group-6">Партнёрам</h2><article class="endpoint" id="get-locations" data-search="/locations мои локации (города партнёра)  партнёрам"><p class="route"><span class="method get">GET</span> <code>/ru/api/locations</code></p><h3>Мои локации (города партнёра)</h3><div class="description"></div><div class="table-wrap" tabindex="0" role="region" aria-label="Параметры запроса"><table><caption>Параметры запроса</caption><thead><tr><th scope="col">Параметр</th><th scope="col">Тип</th><th scope="col">Обязателен</th><th scope="col">Описание</th></tr></thead><tbody><tr><th scope="row"><code>api_key</code></th><td>string</td><td>Да</td><td>Ключ из личного кабинета.</td></tr></tbody></table></div><h4>Пример cURL</h4><pre tabindex="0" role="region" aria-label="Пример cURL /locations"><code>curl --get \
+  https://frigate-proxy.com/ru/api/locations \
+  --data-urlencode &quot;api_key=$FRIGATE_API_KEY&quot;</code></pre><button type="button" class="copy" data-copy aria-label="Копировать cURL для /locations" hidden>Копировать cURL</button><details><summary>Ответ 200 · application/json</summary><p>OK (у обычного клиента — пустой список)</p><pre tabindex="0" role="region" aria-label="Схема ответа /locations"><code>{
+  &quot;oneOf&quot;: [
+    {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;code&quot;: {
+          &quot;type&quot;: &quot;integer&quot;,
+          &quot;enum&quot;: [
+            0
+          ]
+        },
+        &quot;locations&quot;: {
+          &quot;type&quot;: &quot;array&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;object&quot;,
+            &quot;properties&quot;: {
+              &quot;id&quot;: {
+                &quot;type&quot;: &quot;integer&quot;
+              },
+              &quot;name_ru&quot;: {
+                &quot;type&quot;: &quot;string&quot;
+              },
+              &quot;uptime&quot;: {
+                &quot;type&quot;: &quot;number&quot;,
+                &quot;description&quot;: &quot;%&quot;
+              },
+              &quot;operator&quot;: {
+                &quot;type&quot;: &quot;string&quot;,
+                &quot;description&quot;: &quot;операторы через запятую&quot;
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      &quot;$ref&quot;: &quot;#/components/schemas/Error&quot;
+    }
+  ]
+}</code></pre></details></article><article class="endpoint" id="get-uptime" data-search="/uptime журнал падений моих локаций ⚠️ несмотря на имя — список событий «модем упал», вся история без лимита. партнёрам"><p class="route"><span class="method get">GET</span> <code>/ru/api/uptime</code></p><h3>Журнал падений моих локаций</h3><div class="description">⚠️ Несмотря на имя — список событий «модем упал», вся история без лимита.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Параметры запроса"><table><caption>Параметры запроса</caption><thead><tr><th scope="col">Параметр</th><th scope="col">Тип</th><th scope="col">Обязателен</th><th scope="col">Описание</th></tr></thead><tbody><tr><th scope="row"><code>api_key</code></th><td>string</td><td>Да</td><td>Ключ из личного кабинета.</td></tr></tbody></table></div><h4>Пример cURL</h4><pre tabindex="0" role="region" aria-label="Пример cURL /uptime"><code>curl --get \
+  https://frigate-proxy.com/ru/api/uptime \
+  --data-urlencode &quot;api_key=$FRIGATE_API_KEY&quot;</code></pre><button type="button" class="copy" data-copy aria-label="Копировать cURL для /uptime" hidden>Копировать cURL</button><details><summary>Ответ 200 · application/json</summary><p>OK</p><pre tabindex="0" role="region" aria-label="Схема ответа /uptime"><code>{
+  &quot;oneOf&quot;: [
+    {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;code&quot;: {
+          &quot;type&quot;: &quot;integer&quot;,
+          &quot;enum&quot;: [
+            0
+          ]
+        },
+        &quot;proxies&quot;: {
+          &quot;type&quot;: &quot;array&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;object&quot;,
+            &quot;properties&quot;: {
+              &quot;datetime&quot;: {
+                &quot;type&quot;: &quot;string&quot;,
+                &quot;example&quot;: &quot;2026.08.29, 10:15:00&quot;
+              },
+              &quot;server&quot;: {
+                &quot;type&quot;: &quot;integer&quot;
+              },
+              &quot;ip&quot;: {
+                &quot;type&quot;: &quot;string&quot;
+              },
+              &quot;city&quot;: {
+                &quot;type&quot;: &quot;string&quot;
+              },
+              &quot;operator&quot;: {
+                &quot;type&quot;: &quot;string&quot;
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      &quot;$ref&quot;: &quot;#/components/schemas/Error&quot;
+    }
+  ]
+}</code></pre></details></article><article class="endpoint" id="get-stat_srv" data-search="/stat_srv мои серверы — модемы и активные заказы ⚠️ ключ ответа исторически называется `server` (единственное число). партнёрам"><p class="route"><span class="method get">GET</span> <code>/ru/api/stat_srv</code></p><h3>Мои серверы — модемы и активные заказы</h3><div class="description">⚠️ Ключ ответа исторически называется <code>server</code> (единственное число).</div><div class="table-wrap" tabindex="0" role="region" aria-label="Параметры запроса"><table><caption>Параметры запроса</caption><thead><tr><th scope="col">Параметр</th><th scope="col">Тип</th><th scope="col">Обязателен</th><th scope="col">Описание</th></tr></thead><tbody><tr><th scope="row"><code>api_key</code></th><td>string</td><td>Да</td><td>Ключ из личного кабинета.</td></tr></tbody></table></div><h4>Пример cURL</h4><pre tabindex="0" role="region" aria-label="Пример cURL /stat_srv"><code>curl --get \
+  https://frigate-proxy.com/ru/api/stat_srv \
+  --data-urlencode &quot;api_key=$FRIGATE_API_KEY&quot;</code></pre><button type="button" class="copy" data-copy aria-label="Копировать cURL для /stat_srv" hidden>Копировать cURL</button><details><summary>Ответ 200 · application/json</summary><p>OK</p><pre tabindex="0" role="region" aria-label="Схема ответа /stat_srv"><code>{
+  &quot;oneOf&quot;: [
+    {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;code&quot;: {
+          &quot;type&quot;: &quot;integer&quot;,
+          &quot;enum&quot;: [
+            0
+          ]
+        },
+        &quot;server&quot;: {
+          &quot;type&quot;: &quot;array&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;object&quot;,
+            &quot;properties&quot;: {
+              &quot;id&quot;: {
+                &quot;type&quot;: &quot;integer&quot;
+              },
+              &quot;modem&quot;: {
+                &quot;type&quot;: &quot;integer&quot;,
+                &quot;description&quot;: &quot;всего слотов&quot;
+              },
+              &quot;orders&quot;: {
+                &quot;type&quot;: &quot;integer&quot;,
+                &quot;description&quot;: &quot;активных позиций&quot;
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      &quot;$ref&quot;: &quot;#/components/schemas/Error&quot;
+    }
+  ]
+}</code></pre></details></article><article class="endpoint" id="get-server_modems" data-search="/server_modems занятость модемов моего сервера  партнёрам"><p class="route"><span class="method get">GET</span> <code>/ru/api/server_modems</code></p><h3>Занятость модемов моего сервера</h3><div class="description"></div><div class="table-wrap" tabindex="0" role="region" aria-label="Параметры запроса"><table><caption>Параметры запроса</caption><thead><tr><th scope="col">Параметр</th><th scope="col">Тип</th><th scope="col">Обязателен</th><th scope="col">Описание</th></tr></thead><tbody><tr><th scope="row"><code>api_key</code></th><td>string</td><td>Да</td><td>Ключ из личного кабинета.</td></tr><tr><th scope="row"><code>sid</code></th><td>integer</td><td>Да</td><td>id своего сервера</td></tr></tbody></table></div><h4>Пример cURL</h4><pre tabindex="0" role="region" aria-label="Пример cURL /server_modems"><code>curl --get \
+  https://frigate-proxy.com/ru/api/server_modems \
+  --data-urlencode &quot;api_key=$FRIGATE_API_KEY&quot; \
+  --data-urlencode sid=1</code></pre><button type="button" class="copy" data-copy aria-label="Копировать cURL для /server_modems" hidden>Копировать cURL</button><details><summary>Ответ 200 · application/json</summary><p>OK / ошибка (доступ только владельцу сервера)</p><pre tabindex="0" role="region" aria-label="Схема ответа /server_modems"><code>{
+  &quot;oneOf&quot;: [
+    {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;code&quot;: {
+          &quot;type&quot;: &quot;integer&quot;,
+          &quot;enum&quot;: [
+            0
+          ]
+        },
+        &quot;server_proxies&quot;: {
+          &quot;type&quot;: &quot;array&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;object&quot;,
+            &quot;description&quot;: &quot;слот модема: ip, статус, по каждому типу — занятость заказами (before, operator, город)&quot;
+          }
+        }
+      }
+    },
+    {
+      &quot;$ref&quot;: &quot;#/components/schemas/Error&quot;
+    }
+  ]
+}</code></pre></details></article></section>
+<section id="models"><h2>Схемы данных</h2><p>Ссылки <code>#/components/schemas/…</code> в ответах указывают на схемы ниже. Полную спецификацию можно импортировать в Postman или другой OpenAPI-клиент.</p><details id="schema-MobileOrderState"><summary>MobileOrderState</summary><pre tabindex="0" role="region" aria-label="Схема MobileOrderState"><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;required&quot;: [
+    &quot;code&quot;,
+    &quot;order_id&quot;,
+    &quot;state&quot;,
+    &quot;requested_qty&quot;,
+    &quot;msg&quot;,
+    &quot;retry_after&quot;
+  ],
+  &quot;properties&quot;: {
+    &quot;code&quot;: {
+      &quot;type&quot;: &quot;integer&quot;,
+      &quot;enum&quot;: [
+        0,
+        1,
+        2
+      ]
+    },
+    &quot;order_id&quot;: {
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;state&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;enum&quot;: [
+        &quot;reserved&quot;,
+        &quot;processing&quot;,
+        &quot;ready&quot;,
+        &quot;expired&quot;,
+        &quot;revoking&quot;,
+        &quot;refunded&quot;,
+        &quot;cancelled&quot;
+      ]
+    },
+    &quot;requested_qty&quot;: {
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;msg&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;retry_after&quot;: {
+      &quot;type&quot;: &quot;integer&quot;,
+      &quot;description&quot;: &quot;рекомендуемая задержка опроса в секундах&quot;
+    }
+  }
+}</code></pre></details><details id="schema-Error"><summary>Error</summary><pre tabindex="0" role="region" aria-label="Схема Error"><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;description&quot;: &quot;`msg` — у ошибок роутера и валидации параметров; `message` — у\nбизнес-ошибок. Обычно присутствует один из двух ключей; метод `delete`\nотдаёт оба сразу, `set_fingerprint` кладёт и бизнес-ошибки в `msg`.\n&quot;,
+  &quot;properties&quot;: {
+    &quot;code&quot;: {
+      &quot;type&quot;: &quot;integer&quot;,
+      &quot;enum&quot;: [
+        1
+      ]
+    },
+    &quot;msg&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;message&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    }
+  }
+}</code></pre></details><details id="schema-NamedItem"><summary>NamedItem</summary><pre tabindex="0" role="region" aria-label="Схема NamedItem"><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;id&quot;: {
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;name_ru&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;name_en&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    }
+  }
+}</code></pre></details><details id="schema-CountryScopedItem"><summary>CountryScopedItem</summary><pre tabindex="0" role="region" aria-label="Схема CountryScopedItem"><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;id&quot;: {
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;country_id&quot;: {
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;name_ru&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;name_en&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    }
+  }
+}</code></pre></details><details id="schema-TypeItem"><summary>TypeItem</summary><pre tabindex="0" role="region" aria-label="Схема TypeItem"><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;id&quot;: {
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;txtid&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;parent_id&quot;: {
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;name_ru&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;name_en&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    }
+  }
+}</code></pre></details><details id="schema-PeriodItem"><summary>PeriodItem</summary><pre tabindex="0" role="region" aria-label="Схема PeriodItem"><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;id&quot;: {
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;name_ru&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;name_en&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;period&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;description&quot;: &quot;длительность (строкой из БД)&quot;
+    }
+  }
+}</code></pre></details><details id="schema-ProxyMobile"><summary>ProxyMobile</summary><pre tabindex="0" role="region" aria-label="Схема ProxyMobile"><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;description&quot;: &quot;Мобильная позиция (значения исторически строками).&quot;,
+  &quot;properties&quot;: {
+    &quot;order_id&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;id&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;cat_id&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;ip_modem&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;ip&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;description&quot;: &quot;IP сервера подключения&quot;
+    },
+    &quot;host&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;description&quot;: &quot;доменное имя подключения&quot;
+    },
+    &quot;http_port&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;socks_port&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;valid_till&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;username&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;password&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;operator_id&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;city_id&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;country_id&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;ip_auth&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;auto_prolong&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;comment&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;change_ip_link&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;description&quot;: &quot;ссылка смены IP или пустая строка&quot;
+    },
+    &quot;period_in_min&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;nullable&quot;: true
+    },
+    &quot;category_id&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;periods&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      }
+    }
+  }
+}</code></pre></details><details id="schema-ProxyStatic"><summary>ProxyStatic</summary><pre tabindex="0" role="region" aria-label="Схема ProxyStatic"><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;order_id&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;id&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;cat_id&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;ip&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;http_port&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;socks_port&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;valid_till&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;username&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;password&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    }
+  }
+}</code></pre></details><details id="schema-ProxysItem"><summary>ProxysItem</summary><pre tabindex="0" role="region" aria-label="Схема ProxysItem"><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;description&quot;: &quot;Элемент списка proxys; мобильная форма содержит дополнительные поля.&quot;,
+  &quot;properties&quot;: {
+    &quot;id&quot;: {
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;order_id&quot;: {
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;comment&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;name&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;sub_name&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;change_ip_link&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;country_name&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;days_left&quot;: {
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;valid_till&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;http_port&quot;: {
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;socks_port&quot;: {
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;username&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;password&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;server_ip&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;description&quot;: &quot;у немобильных — IP позиции (историческое поведение)&quot;
+    },
+    &quot;ip_auth&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;mobile_operator&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;city&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;is_mobile&quot;: {
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;host_name&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;period_in_min&quot;: {
+      &quot;type&quot;: &quot;integer&quot;,
+      &quot;nullable&quot;: true
+    }
+  }
+}</code></pre></details><details id="schema-ReplaceOption"><summary>ReplaceOption</summary><pre tabindex="0" role="region" aria-label="Схема ReplaceOption"><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;type&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;enum&quot;: [
+        &quot;modem&quot;,
+        &quot;network&quot;
+      ]
+    },
+    &quot;msi_id&quot;: {
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;server_id&quot;: {
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;server_name&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;operator&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;city&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;group&quot;: {
+      &quot;type&quot;: &quot;integer&quot;,
+      &quot;enum&quot;: [
+        0,
+        1,
+        2
+      ],
+      &quot;description&quot;: &quot;0 — тот же сервер; 1 — другой сервер, порты сохранятся; 2 — порты сменятся&quot;
+    },
+    &quot;uptime&quot;: {
+      &quot;type&quot;: &quot;number&quot;,
+      &quot;description&quot;: &quot;аптайм локации за 7 дней, %&quot;
+    },
+    &quot;avg_speed_mbit&quot;: {
+      &quot;type&quot;: &quot;number&quot;,
+      &quot;nullable&quot;: true
+    },
+    &quot;ip_check&quot;: {
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;port_changes&quot;: {
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;money_move&quot;: {
+      &quot;type&quot;: &quot;boolean&quot;,
+      &quot;description&quot;: &quot;кросс-партнёрская замена с перерасчётом&quot;
+    },
+    &quot;allowed_for_this_key&quot;: {
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;network_id&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;description&quot;: &quot;только type=network&quot;
+    },
+    &quot;network_label&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;description&quot;: &quot;только type=network&quot;
+    }
+  }
+}</code></pre></details><details id="schema-ReplaceOptionsResponse"><summary>ReplaceOptionsResponse</summary><pre tabindex="0" role="region" aria-label="Схема ReplaceOptionsResponse"><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;code&quot;: {
+      &quot;type&quot;: &quot;integer&quot;,
+      &quot;enum&quot;: [
+        0
+      ]
+    },
+    &quot;proxy_id&quot;: {
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;money_allowed&quot;: {
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;options&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/components/schemas/ReplaceOption&quot;
+      }
+    }
+  }
+}</code></pre></details><details id="schema-ReplaceResponse"><summary>ReplaceResponse</summary><pre tabindex="0" role="region" aria-label="Схема ReplaceResponse"><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;code&quot;: {
+      &quot;type&quot;: &quot;integer&quot;,
+      &quot;enum&quot;: [
+        0
+      ]
+    },
+    &quot;replaced&quot;: {
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;proxy&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;id&quot;: {
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;host&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;http_port&quot;: {
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;socks_port&quot;: {
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;port_changed&quot;: {
+          &quot;type&quot;: &quot;boolean&quot;
+        },
+        &quot;username&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;password&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;city&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;operator&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        }
+      }
+    },
+    &quot;money&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;nullable&quot;: true,
+      &quot;description&quot;: &quot;заполнено только для money_move-замен&quot;,
+      &quot;properties&quot;: {
+        &quot;refund_moved&quot;: {
+          &quot;type&quot;: &quot;number&quot;,
+          &quot;description&quot;: &quot;перенесённая сумма, ₽&quot;
+        },
+        &quot;paid_days&quot;: {
+          &quot;type&quot;: &quot;integer&quot;,
+          &quot;nullable&quot;: true
+        },
+        &quot;new_order_id&quot;: {
+          &quot;type&quot;: &quot;integer&quot;,
+          &quot;description&quot;: &quot;позиция теперь числится в ЭТОМ заказе — прежний order_id для неё недействителен&quot;
+        }
+      }
+    },
+    &quot;rollout_warning&quot;: {
+      &quot;type&quot;: &quot;boolean&quot;
+    }
+  }
+}</code></pre></details></section>
+</main></div>
+<footer>Frigate Proxy API · <a href="https://github.com/frigate-proxy/frigate-proxy.github.io">Исходники документации</a></footer>
+</body></html>
